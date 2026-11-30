@@ -215,6 +215,30 @@ legend {font-weight:650;font-size:1.02rem;padding:0 0 10px}
 .form-more>summary::before {content:"+";display:inline-block;width:19px;color:var(--accent)}
 .form-more[open]>summary::before {content:"−"}
 .form-more>div {margin-top:10px}
+.condition-branches {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.condition-branch {min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.condition-branch h3 {margin:0 0 10px;font-size:1rem;line-height:1.3}
+.condition-yes h3 {color:#236553}
+.condition-no h3 {color:#894407}
+.condition-keep {display:flex;align-items:center;gap:7px;min-height:36px;margin:0 0 6px;cursor:pointer;font-size:.9rem}
+.condition-keep input {accent-color:var(--accent)}
+.condition-existing {font-weight:600;overflow-wrap:anywhere;margin:6px 0 0}
+.condition-branch .form-more {margin-top:10px;padding-bottom:0}
+.condition-branch .form-grid {grid-template-columns:minmax(0,1fr)}
+.condition-branch .form-more>summary {font-size:.9rem}
+.condition-keep-note,.condition-optional {margin:8px 0 12px}
+.condition-return,.condition-no .condition-new {margin-top:10px}
+.condition-new {display:grid;gap:9px;min-width:0}
+.condition-receiver-note {margin:0;font-size:.86rem}
+.condition-new .form-more {margin-top:0}
+.next-scope-options {display:flex;flex-wrap:wrap;gap:5px;padding:4px;background:var(--soft);border:1px solid var(--line);border-radius:7px}
+.next-scope-options label {position:relative;flex:1 1 120px;min-width:0}
+.next-scope-options input {position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+.next-scope-options span {display:grid;place-content:center;min-height:42px;padding:6px 10px;border:1px solid transparent;border-radius:5px;text-align:center;font-weight:600}
+.next-scope-options input:checked+span {background:#fff;border-color:#cea477;color:#783f0d}
+.next-scope-options input:focus-visible+span {outline:2px solid var(--accent);outline-offset:1px}
+.next-scope {margin-bottom:14px}
+@media (max-width:640px){.condition-branches{grid-template-columns:minmax(0,1fr)}}
 .employee-picker {min-width:0}
 .manual-person:not([hidden]){border-left:2px solid #b6c8d2;padding-left:10px;margin-top:12px}
 .passport-descriptions{margin:20px 0}.passport-descriptions>.section-heading{align-items:center}
@@ -262,8 +286,6 @@ legend {font-weight:650;font-size:1.02rem;padding:0 0 10px}
 .department-peek .peek-input dt {color:#235b75}
 .department-peek .peek-output dt {color:#2a6451}
 @media (prefers-reduced-motion:reduce){.structure-group li{transition:none}}
-.flow-workarea .flow-actions {display:flex;gap:6px;flex-wrap:wrap}
-.flow-workarea .flow-actions .btn {max-width:100%;white-space:normal}
 .regulator .text-link {display:inline-block;margin-top:8px}
 .structure-edit,.structure-empty {padding:8px 14px;margin:0}
 .structure-edit .btn {font-size:.86rem;padding:3px 8px;min-height:32px}
@@ -308,11 +330,15 @@ input[type=checkbox] {width:18px;height:18px;accent-color:#b36110;margin:4px 0 0
 .flow-heading {border-bottom:1px solid var(--line)}
 .flow-heading h2 {font-size:1.3rem}
 .flow-heading p,.flow-related p {font-size:.9rem;color:var(--muted);margin-top:4px}
-.flow-buttons,.flow-actions,.flow-legend,.flow-legend span,.flow-zoom {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flow-buttons,.flow-legend,.flow-legend span,.flow-zoom {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .flow-controls {background:#fbfaf8;padding-block:9px;border-bottom:1px solid var(--line)}
 .flow-legend {gap:16px;font-size:.85rem;color:#4a565b}
 .line-sample {display:inline-block;width:25px;height:0;flex-shrink:0;border-top:2px solid #bc650f}
 .line-sample.internal {border-top:2px dashed #526a78}
+.line-sample.rework {border-top:2px dashed #74518f}
+.flow-view-tools {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.btn.flow-filter {min-height:32px;padding:4px 9px;font-size:.85rem;background:#fff;border-color:#d6d9d6}
+.btn.flow-filter[aria-pressed="true"] {background:var(--sand);border-color:#c5894d;color:#733d0d}
 .flow-zoom {gap:0;border:1px solid #d6d9d6;border-radius:4px;overflow:hidden;background:#fff}
 .flow-zoom button {min-height:31px;padding:2px 9px;font-weight:600}
 .flow-zoom button:hover,.flow-zoom button:focus-visible {background:var(--tint)}
@@ -340,11 +366,16 @@ input[type=checkbox] {width:18px;height:18px;accent-color:#b36110;margin:4px 0 0
 .handoff-source span {margin-top:6px;font-size:.875rem;color:var(--muted)}
 .flow-workarea {display:grid;grid-template-columns:minmax(0,1fr) minmax(238px,29%);min-width:0}
 .flow-canvas {position:relative;min-width:0;align-self:start}
-.flow-quick {position:absolute;z-index:2;display:flex;align-items:center;background:white;border:1px solid #cc985f;border-radius:5px;box-shadow:0 2px 8px #553a201c}
+.flow-quick {position:absolute;z-index:2;width:max-content;max-width:calc(100% - 22px);background:white;border:1px solid #cc985f;border-radius:5px;box-shadow:0 2px 8px #553a201c}
+.flow-quick-actions,.flow-condition-path {display:flex;align-items:center;flex-wrap:wrap}
 .flow-quick .btn {gap:5px;min-height:34px;padding:6px 9px;font-size:.875rem;border:0;background:none;white-space:nowrap}
-.flow-quick .btn+.btn {border-left:1px solid #e7d9c8;border-radius:0 4px 4px 0}
+.flow-quick-actions .btn+.btn {border-left:1px solid #e7d9c8;border-radius:0 4px 4px 0}
 .flow-quick .btn:hover,.flow-quick .btn:focus-visible {background:#fff0da}
 .flow-quick .btn svg {color:var(--accent);width:15px;height:15px}
+.flow-condition-path {gap:5px;padding:3px 5px 3px 9px;border-top:1px solid #e7d9c8;font-size:.875rem}
+.flow-condition-path [data-flow="condition-path"] {min-width:40px;background:var(--soft)}
+.flow-condition-path [data-flow="condition-path"]:hover,.flow-condition-path [data-flow="condition-path"]:focus-visible {background:#fff0da}
+.flow-condition-path [data-flow="condition-cancel"] {margin-inline-start:auto}
 .answer-choice {display:inline-flex;align-items:center;gap:5px}
 .answer-choice select {padding:4px 8px}
 .flow-card.is-decision,.flow-card.is-decision.is-selected,.flow-card.is-decision.is-source {border:0;background:none;box-shadow:none}
@@ -362,6 +393,8 @@ input[type=checkbox] {width:18px;height:18px;accent-color:#b36110;margin:4px 0 0
 .decision-outcomes h4 {font-size:.95rem}
 .decision-outcomes>div {display:flex;align-items:baseline;gap:10px;margin-top:3px;font-size:.9rem}
 .decision-outcomes strong {min-width:26px}
+.decision-actions {display:flex;flex-wrap:wrap;gap:6px 10px;min-width:0}
+.flow-wire-caption {position:absolute;z-index:3;left:12px;bottom:12px;max-width:calc(100% - 24px);overflow-wrap:anywhere;pointer-events:none;background:#fff;border:1px solid #c5cfd3;border-radius:6px;padding:7px 11px;color:var(--ink);font-size:.86rem}
 .flow-viewport {height:clamp(360px,62vh,720px);position:relative;overflow:auto;overscroll-behavior:contain;background-color:#fcfbf9;background-image:radial-gradient(#dfdcd5 1px,transparent 1.2px);background-position:8px 8px;background-size:18px 18px}
 .flow-size {position:relative;overflow:clip;margin-inline:auto}
 .flow-plane {position:absolute;top:0;left:0;transform-origin:top left}
@@ -370,13 +403,22 @@ input[type=checkbox] {width:18px;height:18px;accent-color:#b36110;margin:4px 0 0
 .flow-line {stroke-width:2.1;pointer-events:none}
 .flow-line.internal {stroke:#526a78;stroke-dasharray:5 4}
 .flow-line.external {stroke:#bd6918}
-.flow-line.selected,.flow-wires g:focus .flow-line {stroke:#813f06;stroke-width:3.5}
-.flow-tip.internal {fill:#526a78}.flow-tip.external {fill:#bd6918}.flow-tip.selected {fill:#813f06}
+.flow-line.rework {stroke:#74518f;stroke-dasharray:9 4}
+.flow-line.selected,.flow-paths>g:focus-visible .flow-line,.flow-paths>g:hover .flow-line {stroke:#813f06;stroke-width:3.5}
+.flow-paths>g:focus-visible {outline:none}
+.flow-paths>g.is-muted:not(:hover):not(:focus-visible) {opacity:.35}
+.flow-tip.internal,.flow-origin.internal {fill:#526a78}
+.flow-tip.external,.flow-origin.external {fill:#bd6918}
+.flow-tip.rework,.flow-origin.rework {fill:#74518f}
+.flow-tip.selected {fill:#813f06}
 .flow-hit {stroke:transparent;stroke-width:17;pointer-events:stroke;cursor:pointer}
 .flow-preview {stroke:var(--accent);stroke-width:2.5;stroke-dasharray:5 4;pointer-events:none}
 .flow-preview[hidden]{display:none}
 .flow-card {position:absolute;width:var(--card-w);height:var(--card-h);background:#fff;border:1.5px solid #aeb7b8;border-radius:6px;box-shadow:0 2px 3px #24343e10}
 .flow-card.is-selected {border-color:#ac5b0c;box-shadow:0 0 0 2px #f6cc95}
+.flow-card.is-edge-endpoint:not(.is-decision) {background:#fff0d7;border-color:#a65811;box-shadow:0 0 0 2px #a65811,0 3px 9px #813f0629}
+.flow-card.is-edge-endpoint:not(.is-decision) .flow-face:hover {background:#ffe9c5}
+.flow-card.is-edge-endpoint .diamond-shape path {fill:#fff0d7;stroke:#a65811;stroke-width:3.5}
 .flow-card.is-source {border-color:#9d530d;box-shadow:0 0 0 3px #f6bd72}
 .flow-face {width:100%;height:100%;display:flex;flex-direction:column;gap:5px;align-items:stretch;justify-content:center;padding:10px 14px;text-align:left;border-radius:5px;overflow:hidden}
 .flow-face:hover {background:#fdfaf6}
@@ -398,10 +440,8 @@ button.flow-port:hover::after,.is-connecting .flow-port.in::after {box-shadow:0 
 .flow-inspector {border-left:1px solid var(--line);max-height:clamp(360px,62vh,720px);overflow:auto;padding:16px 17px;overflow-wrap:anywhere}
 .flow-inspector h3 {font-size:1.14rem;margin-bottom:12px}
 .flow-inspector .facts {gap:13px;margin:15px 0}
-.flow-inspector .fact dd,.flow-related p,.flow-endpoint span {font-size:.92rem}
+.flow-inspector .fact dd,.flow-related p {font-size:.92rem}
 .flow-inspector .eyeline {font-size:.83rem}
-.flow-actions {align-items:flex-start}
-.flow-actions .btn {font-size:.85rem;min-height:32px;padding:6px 9px}
 .flow-related {border-top:1px solid var(--line);padding:12px 0 6px}
 .flow-related h4 {font-size:.92rem;margin-bottom:6px}
 .flow-edge-row {width:100%;padding:6px 0;display:flex;gap:8px;align-items:baseline;text-align:left}
@@ -410,9 +450,12 @@ button.flow-port:hover::after,.is-connecting .flow-port.in::after {box-shadow:0 
 .flow-input-value {display:block;font-size:.85rem;line-height:1.35;margin-top:3px;color:var(--ink)}
 .flow-edge-row:hover strong,.flow-location:hover {color:var(--accent);text-decoration:underline}
 .flow-edge-row .line-sample {width:17px;align-self:flex-start;margin-top:10px}
-.flow-endpoint {display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-bottom:12px}
-.flow-endpoint small,.flow-endpoint span {color:var(--muted)}
+.flow-endpoints {list-style:none;padding:0;margin:0 0 15px}
+.flow-endpoint {display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;background:#fff7eb;border:1px solid #ebd6bb;border-radius:5px}
+.flow-endpoint>a {font-size:.85rem}
+.flow-endpoint-direction {display:flex;padding:2px 10px;color:#94551e}
 .flow-location {padding:1px 0;min-height:0;justify-content:flex-start;text-align:left;color:var(--accent)}
+.flow-inspector-edit {margin:0 0 6px;min-height:32px;font-size:.9rem}
 .flow-empty {text-align:center;background:#fcfaf7;padding:40px 16px}
 .flow-empty>svg {color:#bb701c;margin-bottom:7px}.flow-empty p {color:var(--muted);margin:7px 0 17px}
 @media(max-width:880px){.flow-workarea{grid-template-columns:minmax(0,1fr)}.flow-inspector{border-left:0;border-top:1px solid var(--line);max-height:none}.flow-inspector .facts{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}.flow-viewport{height:clamp(330px,55vh,520px)}}
@@ -550,6 +593,19 @@ button.flow-port:hover::after,.is-connecting .flow-port.in::after {box-shadow:0 
 .audit-diff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:4px 0 0}
 .audit-diff>div{background:#f4f5f6;padding:7px 9px;border-radius:4px}.audit-diff>div:nth-child(2){background:#edf5f0}
 .audit-diff dd{margin:3px 0 0;white-space:pre-line;overflow-wrap:anywhere}.audit-empty{background:#f4f7f8;padding:14px;border-radius:5px}
+.process-signature,.process-log-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;margin:14px 0}
+.process-signature{padding:10px 13px;background:var(--soft);border:1px solid var(--line);border-radius:6px;color:#304550}
+.process-log-tools{justify-content:flex-end;margin-top:18px}
+.process-signed-by{margin-inline-end:auto;display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.process-signed-by .btn{font-size:inherit}
+.process-audit-entry{border-left:1px solid #d9e2e6}
+.process-audit-summary{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:7px 14px;cursor:pointer;overflow-wrap:anywhere}
+.process-audit-summary span{display:grid;gap:2px;min-width:0}
+.process-audit-summary small{color:#4e626d}
+.process-audit-summary svg{flex:none;margin-top:3px}
+.process-audit-entry[open] .process-audit-summary svg{transform:rotate(180deg)}
+.process-audit-group{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.process-audit-group h3{font-size:.97rem;margin:0 0 7px}
 .participation details{container:stage / inline-size}
 .participation .transfer{margin-top:11px;padding:14px 16px;border:1px solid #d8e1e5;border-radius:8px;background:#fff}
 .transfer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
@@ -778,6 +834,9 @@ button.flow-port:hover::after,.is-connecting .flow-port.in::after {box-shadow:0 
     if(data.passportHistory!==undefined&&(!Array.isArray(data.passportHistory)||data.passportHistory.some(e=>
       !obj(e)||!["admin","manager"].includes(e.role)||!validTime(e.at)||!["id","author","department","block","title","kind"].every(k=>typeof e[k]==="string")||
       !Array.isArray(e.changes)||!e.changes.length||e.changes.some(c=>!obj(c)||!["label","before","after"].every(k=>typeof c[k]==="string")))))fail("Некорректная история изменений паспорта.");
+    if(data.processHistory!==undefined&&(!Array.isArray(data.processHistory)||data.processHistory.some(e=>
+      !obj(e)||!["admin","manager"].includes(e.role)||!validTime(e.at)||!["id","process","user","roleLabel","title"].every(k=>typeof e[k]==="string"&&e[k].trim())||
+      e.user.length>120||!Array.isArray(e.changes)||!e.changes.length||e.changes.some(c=>!obj(c)||!["target","label","before","after"].every(k=>typeof c[k]==="string")))))fail("Некорректная история изменений процесса.");
     for(const d of data.departments) {
       if(d.archivedAt!==undefined&&!validTime(d.archivedAt))fail("Проверьте дату архивации отдела.");
       const local=blockDefinitions(d.passportBlocks===undefined?[]:d.passportBlocks,"Индивидуальные блоки паспорта");
@@ -823,6 +882,7 @@ button.flow-port:hover::after,.is-connecting .flow-port.in::after {box-shadow:0 
         }
         previous.set(s.id,s);
       }
+      for(const s of p.steps)if(s.reworkTo!==undefined)checkRework(p,s,s.reworkTo);
     }
     const linked=new Set(), byId=new Map(data.processes.map(p=>[p.id,p]));
     for(const child of data.processes.filter(p=>p.parent!==undefined)) {
@@ -917,6 +977,52 @@ button.flow-port:hover::after,.is-connecting .flow-port.in::after {box-shadow:0 
     const globals=new Set((data.sharedPassportBlocks||[]).map(b=>"custom:"+b.id));
     return (data.passportHistory||[]).filter(e=>(e.department===dept||e.department===""&&globals.has(e.block))&&(!block||e.block===block)).slice().reverse();
   }
+  const processUserName=value=>typeof value==="string"&&tidy(value).length<=120?tidy(value):"";
+  const processHistoryOf=(data,pid)=>(data.processHistory||[]).filter(e=>e.process===pid).reverse();
+  const processAuditFields={title:"Название процесса",kind:"Вид процесса",status:"Статус",owner:"Отдел-владелец",ownerRole:"Ответственный",product:"ЦКП процесса",supplier:"Кто запускает процесс",entry:"Вход процесса",customer:"Конечный получатель",measure:"Показатель процесса",regulation:"Регламент",parent:"Исходный блок"};
+  const stepAuditFields={title:"Название блока",type:"Тип блока",department:"Отдел-исполнитель",position:"Должность",employeeName:"Сотрудник",
+    extraInput:"Вход этапа",output:"Выход этапа",acceptance:"Критерий приёмки",timing:"Срок передачи",condition:"Условие ветки",
+    layout:"Положение на схеме",sourceNumber:"Номер по регламенту",action:"Действие по регламенту",system:"Где и как выполнить",
+    transferTo:"Кому передать",returnTo:"Возврат по регламенту",reworkTo:"Возврат на доработку",additionalPeople:"Также участвуют"};
+  function recordProcessChanges(before,after,lens,name) {
+    if(same(before.processes,after.processes))return;
+    const user=processUserName(name);
+    if(!user)fail("Укажите имя пользователя для истории изменений.");
+    const at=new Date().toISOString(),role=lens.role,roleLabel=role==="admin"?"Администратор":"Руководитель · "+(deptBy(after,lens.department)?.name||deptBy(before,lens.department)?.name||"Подразделение");
+    const previous=new Map(before.processes.map(p=>[p.id,p])), updated=new Map(after.processes.map(p=>[p.id,p]));
+    for(const pid of new Set([...previous.keys(),...updated.keys()])){
+      const old=previous.get(pid),current=updated.get(pid);
+      if(same(old,current))continue;
+      const changes=[], passport="Паспорт процесса";
+      const add=(target,label,a="",b="")=>{if(a!==b)changes.push({target,label,before:a,after:b});};
+      const val=(k,v,data,p)=>k==="owner"||k==="department"?deptBy(data,v)?.name||v||"":
+        k==="status"?statuses[v]||"":k==="kind"?kinds[v]||"":k==="type"?v==="decision"?"Условие":"Действие":
+        k==="layout"?v?"X: "+v.x+" · Y: "+v.y:"":
+        k==="reworkTo"||k==="returnTo"?p?.steps.find(s=>s.id===v)?.title||v||"":
+        k==="parent"&&v?data.processes.find(q=>q.id===v.processId)?.steps.find(s=>s.id===v.stepId)?.title||v.stepId:
+        Array.isArray(v)&&v.every(i=>typeof i==="string")?v.join("\n"):obj(v)||Array.isArray(v)?JSON.stringify(v):String(v??"");
+      const fields=(target,labels,a,b,p0,p1,skip=[])=>{
+        for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})])){
+          if(skip.includes(k)||same(a?.[k],b?.[k]))continue;
+          add(target,Object.hasOwn(labels,k)?labels[k]:"Поле «"+k+"»",a?val(k,a[k],before,p0):"",b?val(k,b[k],after,p1):"");
+        }
+      };
+      if(!old||!current)add(passport,"Процесс",old?.title,current?.title);
+      if(current)fields(passport,processAuditFields,old,current,old,current,["id","steps",...(!old?["title"]:[])]);
+      const steps0=new Map((old?.steps||[]).map(s=>[s.id,s])), steps1=new Map((current?.steps||[]).map(s=>[s.id,s]));
+      const links=(s,steps)=>s?(s.from||[]).map(id=>(steps.get(id)?.title||id)+(answerFor(s,id)?" · "+answers[answerFor(s,id)]:"")).join("\n"):"";
+      if(current)for(const sid of new Set([...steps0.keys(),...steps1.keys()])){
+        const s0=steps0.get(sid),s1=steps1.get(sid),target="Блок «"+(s1||s0).title+"»";
+        if(!s0||!s1)add(target,"Блок",s0?.title,s1?.title);
+        if(s1)fields(target,stepAuditFields,s0,s1,old,current,["id","from","branchFrom","employeeId",...(!s0?["title"]:[])]);
+        if(s1&&(!same(s0?.from,s1.from)||!same(s0?.branchFrom,s1.branchFrom)))add(target,"Входящие связи",links(s0,steps0),links(s1,steps1));
+      }
+      const order0=[...steps0.keys()].filter(id=>steps1.has(id)),order1=[...steps1.keys()].filter(id=>steps0.has(id));
+      if(!same(order0,order1))add(passport,"Порядок блоков",order0.map(id=>steps0.get(id).title).join("\n"),order1.map(id=>steps1.get(id).title).join("\n"));
+      if(!changes.length)add(passport,"Сохранённые данные","Предыдущая версия","Обновлена");
+      (after.processHistory??=[]).push({id:id(),process:pid,title:(current||old).title,user,role,roleLabel,at,changes});
+    }
+  }
   function historyBlocks(data,dept) {
     const blocks=new Map(standardBlocks.map(([k,title])=>["std:"+k,title]));
     for(const b of passportBlocks(data,dept))blocks.set("custom:"+b.id,b.title);
@@ -928,9 +1034,39 @@ button.flow-port:hover::after,.is-connecting .flow-port.in::after {box-shadow:0 
   const nextSteps = (p,s) => p.steps.filter(next=>next.from.includes(s.id));
   function freeAnswers(p,s) {
     const used=nextSteps(p,s).map(target=>answerFor(target,s.id));
+    if(s.reworkTo)used.push("no");
     return Object.keys(answers).filter(key=>!used.includes(key));
   }
+  function conditionTargets(p,s,data) {
+    if(!decision(s))return [];
+    const targets=nextSteps(p,s);
+    return Object.keys(answers).flatMap(answer=>{
+      if(answer==="no"&&s.reworkTo)return [];
+      const target=targets.find(n=>answerFor(n,s.id)===answer);
+      return target&&archived(data,target.department)?[]:[[answer,target]];
+    });
+  }
+  function previousSteps(p,source) {
+    const upstream=new Set(source.from);
+    for(let i=p.steps.length-1;i>=0;i--){
+      const s=p.steps[i];
+      if(upstream.has(s.id))for(const id of s.from)upstream.add(id);
+    }
+    return p.steps.filter(s=>upstream.has(s.id));
+  }
+  function checkRework(p,s,target) {
+    if(!decision(s)||!previousSteps(p,s).some(t=>t.id===target))fail("Для возврата на доработку выберите предыдущий блок этого маршрута.");
+    if(nextSteps(p,s).some(t=>answerFor(t,s.id)==="no"))fail("Ветка «Нет» уже занята. Сначала уберите существующую связь.");
+  }
+  function setRework(p,source,target="") {
+    const s=stepBy(p,source);
+    if(!decision(s))fail("Возврат можно добавить только к условию.");
+    if(!target){delete s.reworkTo;return;}
+    checkRework(p,s,target);
+    s.reworkTo=target;
+  }
   function linkResult(source,target) {
+    if(source.reworkTo===target.id)return ["Нет · Доработка: "+source.title,source.output].filter(Boolean).join("\n");
     const answer=answers[answerFor(target,source.id)];
     return answer?[answer+" · "+source.title,source.output].filter(Boolean).join("\n"):source.output||"Выход пока не описан";
   }
@@ -940,12 +1076,17 @@ button.flow-port:hover::after,.is-connecting .flow-port.in::after {box-shadow:0 
       return {from:deptBy(data,prev.department).name, value:linkResult(prev,s), step:prev.id, title:prev.title};
     }) : [{from:p.supplier||"Инициатор процесса",value:p.entry||"Вход пока не описан",step:"",title:"Вход процесса"}];
     if(s.extraInput) items.push({from:"Указано для этапа",value:s.extraInput,step:"",title:""});
+    for(const origin of p.steps.filter(t=>t.reworkTo===s.id)){
+      items.push({from:deptBy(data,origin.department).name,value:linkResult(origin,s),step:origin.id,title:origin.title});
+    }
     return items;
   }
   function recipients(data,p,s) {
     const following=nextSteps(p,s);
-    return following.length?following.map(n=>({name:deptBy(data,n.department).name,title:n.title,id:n.id,condition:answers[answerFor(n,s.id)]||n.condition}))
-      :[{name:p.customer||"Получатель процесса",title:"Конечный получатель",id:"",condition:""}];
+    const result=following.map(n=>({name:deptBy(data,n.department).name,title:n.title,id:n.id,condition:answers[answerFor(n,s.id)]||n.condition}));
+    const rework=s.reworkTo&&stepBy(p,s.reworkTo);
+    if(rework)result.push({name:deptBy(data,rework.department).name,title:rework.title,id:rework.id,condition:"Нет · Доработка"});
+    return result.length?result:[{name:p.customer||"Получатель процесса",title:"Конечный получатель",id:"",condition:""}];
   }
   function layers(p) {
     const indices=new Map(), result=[];
@@ -993,20 +1134,24 @@ button.flow-port:hover::after,.is-connecting .flow-port.in::after {box-shadow:0 
   function removeBlock(p,id) {
     if(!stepBy(p,id))fail("Блок больше не существует.");
     p.steps=p.steps.filter(s=>s.id!==id);
-    for(const s of p.steps) if(s.from.includes(id)) disconnectBlocks(p,id,s.id);
+    for(const s of p.steps){
+      if(s.from.includes(id))disconnectBlocks(p,id,s.id);
+      if(s.reworkTo===id)delete s.reworkTo;
+    }
   }
-  function insertFollowing(p,sourceId,block,{before="",answer=""}={}) {
+  function insertFollowing(p,sourceId,block,{before="",answer="",targetAnswer="yes"}={}) {
     const source=stepBy(p,sourceId), target=before&&stepBy(p,before);
     if(!source || stepBy(p,block.id) || (before && !target?.from.includes(sourceId))) fail("Связь для вставки блока изменилась.");
     if(decision(source)) {
       if(target) answer=answerFor(target,sourceId);
       else if(!freeAnswers(p,source).includes(answer)) fail("Выберите свободную ветку условия.");
     } else if(answer) fail("У обычного блока нет веток «Да» и «Нет».");
+    if(target&&decision(block)&&targetAnswer!==""&&!Object.hasOwn(answers,targetAnswer))fail("Выберите ответ, который ведёт к существующему блоку.");
     if(target) disconnectBlocks(p,sourceId,target.id);
     if(target) p.steps.splice(p.steps.indexOf(target),0,block);
     else p.steps.push(block);
     connectBlocks(p,sourceId,block.id,answer);
-    if(target) connectBlocks(p,block.id,target.id,decision(block)?"yes":"");
+    if(target&&(!decision(block)||targetAnswer))connectBlocks(p,block.id,target.id,decision(block)?targetAnswer:"");
   }
   function insertBefore(p,targetId,block,previous="") {
     const target=stepBy(p,targetId);
@@ -1025,30 +1170,49 @@ button.flow-port:hover::after,.is-connecting .flow-port.in::after {box-shadow:0 
   const same = (a,b)=>JSON.stringify(a)===JSON.stringify(b);
   function compareFields(a,b,fields) { return fields.every(k=>same(a[k],b[k])); }
   function canEditGraph(p,lens,data) {
-    return Boolean(p && lens.role==="manager" && (!data||!archived(data,p.owner)&&!archived(data,lens.department)) && (p.owner===lens.department || p.steps.some(s=>s.department===lens.department)));
+    return Boolean(canManageProcess(p,lens,data)||p&&lens.role==="manager"&&(!data||!archived(data,p.owner)&&!archived(data,lens.department))&&p.steps.some(s=>s.department===lens.department));
+  }
+  function canManageProcess(p,lens,data) {
+    return Boolean(p&&(!data||!archived(data,p.owner))&&(lens.role==="admin"||lens.role==="manager"&&lens.department&&lens.department===p.owner));
+  }
+  function canEditStage(p,s,lens,data) {
+    return Boolean(s&&(!data||!archived(data,s.department))&&(canManageProcess(p,lens,data)||canEditGraph(p,lens,data)&&lens.department===s.department));
   }
   function canEditLink(p,lens,source,target,data) {
-    return lens.role==="manager" && (!data||![p.owner,lens.department,source?.department,target?.department].some(id=>archived(data,id))) && (p.owner===lens.department || source?.department===lens.department || target?.department===lens.department);
+    return Boolean(p&&(!data||![p.owner,lens.department,source?.department,target?.department].some(id=>archived(data,id)))&&
+      (lens.role==="admin"||lens.role==="manager"&&(p.owner===lens.department||source?.department===lens.department||target?.department===lens.department)));
   }
+  const canProposeBranch=(p,lens,source)=>!p.parent&&p.status!=="agreed"&&decision(source)&&source.department===lens.department;
   function handoffOptions(data,p,source,lens) {
     if(!source || p.parent || archived(data,source.department)||!canEditGraph(p,lens,data)) return [];
     const options=new Map();
     for(const department of departmentsIn(data)) {
       if(department.id===source.department || !canEditLink(p,lens,source,{department:department.id})) continue;
       const ownReceiver=department.id===lens.department;
-      const canCreate=ownReceiver || (p.owner===lens.department && p.status!=="agreed");
+      const canCreate=ownReceiver || (canManageProcess(p,lens,data) && p.status!=="agreed") || canProposeBranch(p,lens,source);
       options.set(department.id,{department,blocks:[],canCreate});
     }
     // A receiving block cannot also be a prerequisite of the source.
-    const upstream=new Set([source.id]);
-    for(let i=p.steps.length-1;i>=0;i--) {
-      const step=p.steps[i];
-      if(upstream.has(step.id)) for(const id of step.from) upstream.add(id);
-    }
+    const upstream=new Set([source.id,...previousSteps(p,source).map(s=>s.id)]);
     for(const step of p.steps) {
       if(!upstream.has(step.id) && !step.from.includes(source.id)) options.get(step.department)?.blocks.push(step);
     }
     return [...options.values()];
+  }
+  function addHandoff(data,p,lens,sourceId,department,target,answer="") {
+    const source=stepBy(p,sourceId);
+    const receiver=handoffOptions(data,p,source,lens).find(o=>o.department.id===department);
+    if(typeof target==="string"){
+      if(!receiver?.blocks.some(s=>s.id===target))fail("Выберите доступный принимающий блок.");
+      connectBlocks(p,sourceId,target,answer);
+      return;
+    }
+    if(!receiver?.canCreate||!target?.title?.trim()||stepBy(p,target.id))fail("Выберите принимающий отдел и укажите название нового блока.");
+    if(decision(source)&&!freeAnswers(p,source).includes(answer))fail("Выберите свободную ветку условия.");
+    const step={...emptyStep(),id:target.id,title:target.title.trim(),department};
+    if(lens.role==="admin"||department===lens.department)for(const k of ["extraInput","output","acceptance"])step[k]=target[k]||"";
+    p.steps.push(step);
+    connectBlocks(p,sourceId,step.id,answer);
   }
   const processScope=p=>p.parent?"employee":new Set([p.owner,...p.steps.map(s=>s.department)].filter(Boolean)).size>1?"plant":"department";
   const employeeProcess=(data,pid,sid)=>data.processes.find(p=>p.parent?.processId===pid && p.parent.stepId===sid);
@@ -1069,8 +1233,8 @@ button.flow-port:hover::after,.is-connecting .flow-port.in::after {box-shadow:0 
       entry:ins.map(i=>i.value).join("\n"),customer:[...new Set(recipients(data,parent,s).map(i=>i.name))].join(", ")};
   }
   function canRemoveStep(data,p,s,lens) {
-    return lens.role==="manager" && ![p.owner,lens.department,s.department].some(id=>archived(data,id))&&(s.department===lens.department || (p.owner===lens.department &&
-      !execution.some(k=>s[k]) && !employeeProcess(data,p.id,s.id)));
+    return Boolean(p&&s&&![p.owner,lens.department,s.department].some(id=>archived(data,id))&&(lens.role==="admin"||lens.role==="manager"&&
+      (s.department===lens.department || (p.owner===lens.department&&!execution.some(k=>s[k])&&!employeeProcess(data,p.id,s.id)))));
   }
   function removeStepAndProcess(data,p,sid) {
     removeBlock(p,sid);
@@ -1078,43 +1242,51 @@ button.flow-port:hover::after,.is-connecting .flow-port.in::after {box-shadow:0 
   }
   function authorize(before,after,lens) {
     if(!same(before.passportHistory||[],after.passportHistory||[]))fail("Историю паспорта нельзя переписать.");
+    if(!same(before.processHistory||[],after.processHistory||[]))fail("Историю процесса нельзя переписать.");
     for(const d of before.departments)if(!deptBy(after,d.id))fail("Удаление отдела недоступно. Администратор может перевести его в архив.");
     const prior=before.sharedPassportBlocks||[],nextDefs=after.sharedPassportBlocks||[];
     // Общий блок хранится один раз; его создание не требует записи в чужие отделы.
     for(const b of prior){const n=nextDefs.find(i=>i.id===b.id);if(!n||n.creator!==b.creator)fail("Существующие общие блоки и их авторов необходимо сохранить.");}
-    if(lens.role==="admin"){
-      const content=data=>{const {sharedPassportBlocks,structureGroups,departments,...rest}=data;return {...rest,departments:departments.map(({passportBlocks,passportAnswers,passportHints,archivedAt,group,...d})=>d)};};
-      if(!same(content(before),content(after)))fail("Администратор настраивает блоки, меняет ответы и управляет архивом отделов.");
+    const admin=lens.role==="admin",mine=lens.department;
+    if(admin){
+      const content=data=>{const {sharedPassportBlocks,structureGroups,departments,processes,...rest}=data;return {...rest,departments:departments.map(({passportBlocks,passportAnswers,passportHints,archivedAt,group,...d})=>d)};};
+      if(!same(content(before),content(after)))fail("Администратор редактирует процессы и настройки отделов. Должности и справочники ведут руководители.");
       for(const d of after.departments){const was=deptBy(before,d.id);if((was.archivedAt||d.archivedAt)&&(!same(was.passportBlocks,d.passportBlocks)||!same(was.passportAnswers,d.passportAnswers)||!same(was.passportHints,d.passportHints)))fail("Сначала восстановите отдел из архива.");}
-      return;
+    }else{
+      if(lens.role!=="manager"||!mine) fail("В режиме директора доступен просмотр. Для редактирования выберите руководителя или администратора.");
+      if(!same(before.structureGroups,after.structureGroups))fail("Блоки завода настраивает администратор.");
+      if(archived(before,mine))fail("Отдел в архиве. Доступен только просмотр.");
+      for(const b of nextDefs){const old=prior.find(i=>i.id===b.id);if(!same(old,b)&&b.creator!==mine)fail("Настроить общий блок может его автор или администратор.");}
+      for (const id of new Set([...before.departments,...after.departments].map(d=>d.id))) {
+        const a=deptBy(before,id),b=deptBy(after,id);
+        if(a?.archivedAt!==b?.archivedAt)fail("Архивом отделов управляет только администратор.");
+        if(a&&b&&(a.group!==b.group||!same(a.passportHints,b.passportHints)))fail("Распределение отделов и стандартные подсказки настраивает администратор.");
+        if(id!==mine&&!same(a,b)) fail("Можно изменять только свой отдел и его должности.");
+      }
     }
-    if(lens.role!=="manager"||!lens.department) fail("В режиме директора доступен просмотр. Для редактирования выберите руководителя в переключателе роли.");
-    if(!same(before.structureGroups,after.structureGroups))fail("Блоки завода настраивает администратор.");
-    const mine=lens.department;
-    if(archived(before,mine))fail("Отдел в архиве. Доступен только просмотр.");
-    for(const b of nextDefs){const old=prior.find(i=>i.id===b.id);if(!same(old,b)&&b.creator!==mine)fail("Настроить общий блок может его автор или администратор.");}
-    for (const id of new Set([...before.departments,...after.departments].map(d=>d.id))) {
-      const a=deptBy(before,id),b=deptBy(after,id);
-      if(a?.archivedAt!==b?.archivedAt)fail("Архивом отделов управляет только администратор.");
-      if(a&&b&&(a.group!==b.group||!same(a.passportHints,b.passportHints)))fail("Распределение отделов и стандартные подсказки настраивает администратор.");
-      if(id!==mine&&!same(a,b)) fail("Можно изменять только свой отдел и его должности.");
-    }
+    const frozen=dept=>archived(before,dept)||archived(after,dept);
     for(const id of new Set([...before.processes,...after.processes].map(p=>p.id))) {
       const old=before.processes.find(p=>p.id===id),next=after.processes.find(p=>p.id===id);
       if(same(old,next)) continue;
-      if(archived(before,(old||next).owner))fail("Процесс архивного отдела доступен только для просмотра.");
-      const protectedSteps=p=>(p?.steps||[]).filter(s=>archived(before,s.department));
+      if(frozen((old||next).owner))fail("Процесс архивного отдела доступен только для просмотра.");
+      const protectedSteps=p=>(p?.steps||[]).filter(s=>frozen(s.department));
       if(!same(protectedSteps(old),protectedSteps(next)))fail("Нельзя менять блоки архивного отдела или назначать ему новые.");
-      const archivedEdges=p=>(p?.steps||[]).flatMap(s=>s.from.filter(id=>archived(before,stepBy(p,id)?.department)).map(id=>[id,s.id,answerFor(s,id)]));
+      const archivedEdges=p=>(p?.steps||[]).flatMap(s=>s.from.filter(id=>frozen(stepBy(p,id)?.department)).map(id=>[id,s.id,answerFor(s,id)]));
       if(!same(archivedEdges(old),archivedEdges(next)))fail("Связи с архивным отделом сохраняются.");
+      const reworkEdges=p=>new Map((p?.steps||[]).filter(s=>s.reworkTo).map(s=>[s.id+"|"+s.reworkTo,[s,stepBy(p,s.reworkTo)]]));
+      const priorRework=reworkEdges(old),newRework=reworkEdges(next);
+      for(const [current,other,process] of [[priorRework,newRework,old],[newRework,priorRework,next]]){
+        for(const [key,[source,target]] of current)if(!other.has(key)&&(!target||frozen(source.department)||frozen(target.department)||!canEditLink(process,lens,source,target,before)))fail("Возврат затрагивает недоступные вам блоки.");
+      }
       if(!next) {
-        if(old.owner!==mine||old.steps.some(s=>!canRemoveStep(before,old,s,lens))) fail("Удаление затрагивает заполненные этапы другого отдела.");
         const origin=old.parent && after.processes.find(p=>p.id===old.parent.processId);
+        if(admin&&!origin)fail("Администратор не удаляет процессы целиком.");
+        if(!admin&&(old.owner!==mine||old.steps.some(s=>!canRemoveStep(before,old,s,lens)))) fail("Удаление затрагивает заполненные этапы другого отдела.");
         if(origin && stepBy(origin,old.parent.stepId)) fail("Процесс сотрудника связан с исходным блоком.");
         continue;
       }
-      const owner=(old||next).owner===mine;
-      if(!old&&!owner || old&&old.owner!==next.owner) fail("Владельцем нового процесса должен быть ваш отдел. Заданный владелец сохраняется.");
+      const owner=admin||(old||next).owner===mine;
+      if(!old&&(!owner||admin&&!next.parent)||old&&old.owner!==next.owner) fail("Владельцем нового процесса должен быть ваш отдел. Заданный владелец сохраняется.");
       if(old&&!same(old.parent,next.parent)) fail("Исходный блок процесса сотрудника уже определён.");
       if(!owner && (!canEditGraph(old,lens)||!compareFields(old,next,["title","kind","status","product","supplier","entry","customer","measure"]))) fail("Паспорт процесса изменяет его владелец. Схему редактируют участвующие отделы.");
       const prev=old?.steps||[];
@@ -1123,10 +1295,15 @@ button.flow-port:hover::after,.is-connecting .flow-port.in::after {box-shadow:0 
         if(same(pre,s))continue;
         if(pre&&pre.department!==s.department)fail("Исполнитель существующего этапа уже назначен.");
         if(pre&&decision(pre)!==decision(s))fail("Тип существующего блока уже определён.");
-        if(s.department===mine) continue;
+        if(admin||s.department===mine) continue;
         if(!pre?execution.some(k=>s[k]):!compareFields(pre,s,execution)) fail("Результат, критерии и функции этапа заполняет его отдел-исполнитель.");
         if(!owner) {
-          if(!pre||!compareFields(pre,s,["title","condition","layout"])) fail("Можно редактировать только блоки своего отдела.");
+          if(!pre){
+            const source=s.from.length===1&&stepBy(next,s.from[0]);
+            if(!decision(s)&&canProposeBranch(next,lens,source))continue;
+            fail("Можно редактировать только блоки своего отдела.");
+          }
+          if(!compareFields(pre,s,["title","condition","layout"])) fail("Можно редактировать только блоки своего отдела.");
           const outside=(proc,stage)=>stage.from.filter(parent=>stepBy(proc,parent)?.department!==mine).sort().map(id=>[id,answerFor(stage,id)]);
           if(!same(outside(old,pre),outside(next,s))) fail("Один из блоков связи должен принадлежать вашему отделу.");
         }
@@ -1135,7 +1312,7 @@ button.flow-port:hover::after,.is-connecting .flow-port.in::after {box-shadow:0 
     }
   }
   window.PlantModel={groups,kinds,statuses,roleFields,roleTemplate,strategyLabel,strategyHint,id,emptyDepartment,emptyProcess,emptyStep,key,validate,read,write,copy,deptBy,stepBy,nextSteps,incoming,recipients,layers,connectBlocks,disconnectBlocks,removeBlock,authorize,execution,stepText,routing,canEditGraph,canEditLink,handoffOptions,processScope,employeeProcess,ensureEmployeeProcess,processView,canRemoveStep,removeStepAndProcess,answers,answerFor,freeAnswers,decision,insertFollowing,insertBefore,linkResult,passportBlocks,canDesign,canEditDefinition,saveDefinition,setPassportAnswer,availableEmployees,resolveEmployee,archived,departmentsIn,canAnswer,setDepartmentArchived,recordPassportChanges,historyOf,historyBlocks};
-  Object.assign(window.PlantModel,{factoryGroups,passportHintTitles});
+  Object.assign(window.PlantModel,{factoryGroups,passportHintTitles,previousSteps,setRework,addHandoff,conditionTargets,canManageProcess,canEditStage,recordProcessChanges,processHistoryOf,processUserName});
 })();
 
 });</script>
@@ -1885,6 +2062,7 @@ window.PlantWorkbook={
     archive:'<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8m-10 4h6"/>',
     home:'<path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-7h6v7"/>',
     history:'<circle cx="12" cy="12" r="8.5"/><path d="M12 6.7v5.7l3.7 2.2"/>',
+    back:'<path d="M19 12H5m7-7-7 7 7 7"/>',
     hierarchy:'<rect x="8" y="2" width="8" height="5" rx="1"/><rect x="2" y="16" width="7" height="5" rx="1"/><rect x="15" y="16" width="7" height="5" rx="1"/><path d="M12 7v4m-6.5 5v-5h13v5"/>',
     inbox:'<path d="m3 13 3-7h4m4 0h4l3 7v6H3v-6Zm0 0h5l2 3h4l2-3h5M12 2v9m-3-3 3 3 3-3"/>',
     outbox:'<path d="m3 13 3-7h2m8 0h2l3 7v6H3v-6Zm0 0h5l2 3h4l2-3h5M12 11V2m-3 3 3-3 3 3"/>',
@@ -1992,12 +2170,12 @@ window.PlantWorkbook={
   const groupOpts=(arr,v)=>arr.map(k=>opt(k,k,v)).join("");
   const mapOpts=(obj,v)=>Object.entries(obj).map(([k,label])=>opt(k,label,v)).join("");
   const deptOptions=(v,blank,keepArchive=false)=> (blank?opt("",blank,v):"")+app().data.departments.filter(d=>!d.archivedAt||keepArchive&&d.id===v).map(d=>opt(d.id,d.name+(d.archivedAt?" · В архиве":""),v)).join("");
-  function personField(department,currentId,currentName,forStep=false) {
+  function personField(department,currentId,currentName,forStep=false,allowManual=true) {
     const people=M.availableEmployees(app().data,department);
     const saved=currentName && !people.some(p=>p.id===currentId);
     const selected=saved?"saved":currentId?"id:"+currentId:"";
     const options=opt("","Не назначен",selected)+(saved?opt("saved",currentName+" · ранее указан",selected):"")+
-      opt("manual","Ввести ФИО вручную…",selected)+people.map(p=>opt("id:"+p.id,p.name,selected)).join("");
+      (allowManual?opt("manual","Ввести ФИО вручную…",selected):"")+people.map(p=>opt("id:"+p.id,p.name,selected)).join("");
     const note=forStep?"При назначении создаётся процесс сотрудника.":"Выберите сотрудника или введите новое ФИО.";
     return '<div class="employee-picker">'+select("employee","Сотрудник",options)+'<small class="hint">'+note+'</small><div class="manual-person" hidden><label class="control"><span>ФИО сотрудника</span><input name="manualName" autocomplete="off" maxlength="160" disabled required aria-describedby="manual-person-hint"></label><small id="manual-person-hint" class="hint">После сохранения это имя можно выбрать снова в этом отделе.</small></div></div>';
   }
@@ -2146,6 +2324,31 @@ window.PlantWorkbook={
     open("История изменений",'<p class="context-note">'+h(d.name)+'</p>'+select("historyBlock","Блок паспорта",options,true)+'<div id="history-results" aria-live="polite">'+list(key)+'</div>',null);
     dialog.querySelector('[name="historyBlock"]').addEventListener("change",e=>{dialog.querySelector("#history-results").innerHTML=list(e.target.value);});
   }
+  function processAuthor(after){
+    const a=app();
+    open("Имя для истории изменений",'<p class="hint">Укажите имя или рабочий логин. Оно будет записано отдельно от выбранной роли. В этой версии имя указывается вручную, без входа в аккаунт.</p>'+
+      input("process-user","Имя пользователя",a.processUser,{req:true,wide:true,max:120}),async form=>{
+        a.setProcessUser(form.elements.namedItem("process-user").value);
+        if(after)setTimeout(after,0);
+      },"Сохранить имя");
+  }
+  function processHistory(pid){
+    const a=app(),p=a.data.processes.find(item=>item.id===pid);if(!p)return;
+    const events=M.processHistoryOf(a.data,pid),when=new Intl.DateTimeFormat("ru-RU",{dateStyle:"medium",timeStyle:"medium",timeZone:"Asia/Yekaterinburg"});
+    const history=events.length?'<ol class="audit-list">'+events.map((e,i)=>{
+      const groups=new Map();
+      for(const c of e.changes){if(!groups.has(c.target))groups.set(c.target,[]);groups.get(c.target).push(c);}
+      return '<li><details class="audit-entry process-audit-entry"'+(i?"":" open")+'><summary class="process-audit-summary">'+
+        '<span><strong>'+h(e.user)+'</strong><small>'+h(e.roleLabel)+'</small></span>'+
+        '<span><time datetime="'+h(e.at)+'">'+h(when.format(new Date(e.at)))+'</time><small>Изменений: '+e.changes.length+'</small></span>'+icon("down",16)+'</summary>'+
+        [...groups].map(([target,changes])=>'<section class="process-audit-group"><h3>'+h(target)+'</h3>'+
+          changes.map(c=>'<div class="audit-change"><strong>'+h(c.label)+'</strong><dl class="audit-diff">'+
+            [["Было",c.before],["Стало",c.after]].map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+h(value||"—")+'</dd></div>').join("")+'</dl></div>').join("")+'</section>').join("")+
+        '</details></li>';
+    }).join("")+'</ol>':'<p class="audit-empty">Пока нет записей. Правки, сделанные до запуска журнала, сюда не попадают.</p>';
+    open("История изменений",'<p class="context-note">'+h(p.title)+'</p>'+
+      '<p class="hint">Имя указывается редактором. Журнал хранится в этом браузере. Время — Екатеринбург.</p>'+history,null);
+  }
   function archiveDepartment(dept,toArchive){
     const a=app(),rev=a.revision,d=M.deptBy(a.data,dept);if(!d||a.lens.role!=="admin")return;
     const title=toArchive?"Перевести отдел в архив?":"Восстановить отдел?";
@@ -2155,6 +2358,7 @@ window.PlantWorkbook={
   }
   function process(id) {
     const a=app(),p=M.copy(id?a.data.processes.find(x=>x.id===id):M.emptyProcess()),rev=a.revision;
+    if(!a.processUser){processAuthor(()=>process(id));return;}
     if(!id)p.owner=a.lens.department;
     const body=section("Паспорт процесса",input("title","Название процесса",p.title,{req:true,wide:true})+
       select("kind","Вид процесса",mapOpts(M.kinds,p.kind))+'<div class="control"><span>Отдел — владелец процесса</span><strong>'+h(M.deptBy(a.data,p.owner)?.name||"Требует согласования")+'</strong></div>'+
@@ -2170,8 +2374,9 @@ window.PlantWorkbook={
   function step(pid,id,{board=false,source=""}={}) {
     const a=app(),p=M.processView(a.data,a.data.processes.find(p=>p.id===pid)),rev=a.revision;
     const s=id?M.copy(M.stepBy(p,id)):M.emptyStep();
-    const owner=p.owner===a.lens.department;
-    if(!id) s.department=a.lens.department;
+    const admin=a.lens.role==="admin",owner=M.canManageProcess(p,a.lens,a.data);
+    const writes=dept=>Boolean(dept&&(admin||dept===a.lens.department)&&!M.archived(a.data,dept));
+    if(!id) s.department=admin?p.owner:a.lens.department;
     const place=id?p.steps.findIndex(i=>i.id===id):p.steps.length;
     if(!id&&source)s.from=[source];
     else if(!id&&place&&!board)s.from=[p.steps[place-1].id];
@@ -2182,7 +2387,7 @@ window.PlantWorkbook={
     const incoming=board?(s.from.length?s.from.map(prev=>{const t=M.stepBy(p,prev);return h(t.title)+" · "+h(M.linkResult(t,s));}).join("<br>"):h(p.entry||"Вход процесса пока не указан")):"";
     const body=section("Ответственность",input("title",M.decision(s)?"Вопрос условия":board?"Название блока":"Название этапа",s.title,{req:true,wide:true})+
       select("department","Отдел-исполнитель",deptOptions(s.department,"Выберите отдел",Boolean(id)))+input("position","Ответственная должность",s.position)+
-      (!p.parent?personField(s.department,s.employeeId,s.employeeName,true):"")+
+      (!p.parent?'<div id="step-person">'+personField(s.department,s.employeeId,s.employeeName,true,!admin)+'</div>':"")+
       input("condition","Условие ветки, если применимо",s.condition,{wide:true})+
       (owner&&!board?select("step-place","Место в маршруте",placeOptions,true):""))+
       (board?(incoming?'<div class="context-note"><strong>Вход из связанных блоков</strong><br>'+incoming+'</div>':""):
@@ -2198,16 +2403,16 @@ window.PlantWorkbook={
     open(title,'<div class="permission-note" id="stage-scope"></div>'+body,async form=>{
       const fd=new FormData(form);
       if(!id&&owner&&!p.parent)s.department=fd.get("department");
-      if(owner||s.department===a.lens.department) {
+      if(owner||writes(s.department)) {
         Object.assign(s,get(form,["title","condition"]));
         if(!board)s.from=fd.getAll("from");
       }
-      if(s.department===a.lens.department) {
+      if(writes(s.department)) {
         Object.assign(s,get(form,M.stepText));
       }
       if(!s.department)throw Error("Выберите отдел-исполнитель.");
       await a.change(rev,data=>{
-        if(s.department===a.lens.department&&!p.parent){
+        if(writes(s.department)&&!p.parent){
           const person=selectedPerson(data,form,s.department,s.employeeId,s.employeeName);
           s.employeeId=person.id;s.employeeName=person.name;
         }
@@ -2223,8 +2428,10 @@ window.PlantWorkbook={
       },"/processes/"+pid+(board?"/scheme/":"/steps/")+s.id);
     });
     const form=dialog.querySelector("form"),target=form.elements.namedItem("department");
-    const applyScope=()=>{
-      const writer=target.value===a.lens.department;
+    const applyScope=(event)=>{
+      const person=form.querySelector("#step-person");
+      if(event&&!id&&person)person.innerHTML=personField(target.value,"","",true,!admin);
+      const writer=writes(target.value);
       for(const k of M.stepText)form.elements.namedItem(k).disabled=!writer;
       const employee=form.elements.namedItem("employee");
       if(employee) {
@@ -2235,7 +2442,9 @@ window.PlantWorkbook={
       for(const k of ["title","condition"])form.elements.namedItem(k).disabled=!(owner||writer);
       form.querySelectorAll('[name="from"]').forEach(el=>el.disabled=!(owner||writer));
       target.disabled=Boolean(id)||!owner||Boolean(p.parent);
-      dialog.querySelector("#stage-scope").textContent=p.parent?"Шаг входит в процесс назначенного сотрудника.":writer?"Ваш отдел ведёт этот блок, назначает сотрудника и определяет входы и выход.":"Сотрудника и результат указывает руководитель назначенного отдела.";
+      dialog.querySelector("#stage-scope").textContent=p.parent?"Шаг входит в процесс назначенного сотрудника.":writer?
+        (admin?"Администратор может назначить сотрудника и изменить описание блока.":"Ваш отдел ведёт этот блок, назначает сотрудника и определяет входы и выход."):
+        "Сотрудника и результат указывает руководитель назначенного отдела.";
     };
     target.addEventListener("change",applyScope); applyScope();
     if(owner&&!board)form.elements.namedItem("step-place").addEventListener("change",e=>{
@@ -2243,130 +2452,248 @@ window.PlantWorkbook={
       dialog.querySelector("#input-sources").innerHTML=sourceList(idx,selected);
     });
   }
-  function precedingBlock(pid, targetId) {
-    const a=app(),p=a.data.processes.find(item=>item.id===pid),target=M.stepBy(p,targetId),rev=a.revision;
-    if(!M.canEditGraph(p,a.lens,a.data)||target?.department!==a.lens.department)return;
-    const previous=target.from.map(id=>M.stepBy(p,id)).filter(s=>!M.archived(a.data,s.department));
-    if(target.from.length&&!previous.length)return;
-    const required=p.status==="agreed";
-    open("Вставить блок до",'<div class="context-note">Перед блоком «'+h(target.title)+'»</div>'+section("Новый блок вашего отдела",
-      input("title","Название блока","",{req:true,wide:true})+
-      (previous.length>1?select("previous","Из какого блока приходит вход",previous.map(s=>opt(s.id,s.title,previous[0].id)).join(""),true):"")+
-      input("extraInput","Вход этапа","",{area:true})+input("output","Выход этапа","",{area:true,req:required})+
-      input("acceptance","Критерий приёмки","",{area:true,wide:true,req:required})),async form=>{
-      const block={...M.emptyStep(),department:a.lens.department,...get(form,["title","extraInput","output","acceptance"])};
-      if(!block.title)throw Error("Введите название блока.");
-      const from=form.elements.previous?.value||previous[0]?.id||"";
-      await a.change(rev,data=>M.insertBefore(data.processes.find(item=>item.id===pid),targetId,block,from),"/processes/"+pid+"/scheme/"+block.id);
-    },"Добавить блок");
-  }
   function quickBlock(pid,sourceId,type,preferredAnswer="") {
     const a=app(),p=a.data.processes.find(item=>item.id===pid),source=M.stepBy(p,sourceId),rev=a.revision;
-    if(a.lens.role!=="manager" || !source || (source.department!==a.lens.department && p.owner!==a.lens.department)) {
-      a.notify("Этот блок редактирует его отдел или владелец процесса.");return;
+    if(!M.canEditStage(p,source,a.lens,a.data)) {
+      a.notify("Этот блок недоступен для редактирования.");return;
     }
     const question=type==="decision", allTargets=M.nextSteps(p,source), targets=allTargets.filter(s=>!M.archived(a.data,s.department)), branching=M.decision(source);
-    if(allTargets.length&&!targets.length){a.notify("Следующий блок в архивном отделе. Связь защищена.");return;}
-    const free=branching?M.freeAnswers(p,source):[];
-    const initial=preferredAnswer||free[0]||"yes";
-    const responseOptions=Object.entries(M.answers).map(([value,label])=>{
-      const target=targets.find(s=>M.answerFor(s,sourceId)===value);
-      return opt(value,label+(target?" · "+target.title:" · свободная ветка"),initial);
-    }).join("");
-    const placement=branching?select("answer","Ветка условия",responseOptions,true):
+    const answers=Object.entries(M.answers), available=new Map(M.conditionTargets(p,source,a.data));
+    if(branching&&!available.size){a.notify("У этого условия нет доступной ветки для добавления блока.");return;}
+    if(!branching&&allTargets.length&&!targets.length){a.notify("Следующий блок в архивном отделе. Связь защищена.");return;}
+    const initial=[preferredAnswer,...(branching?M.freeAnswers(p,source):[]),...available.keys()].find(value=>available.has(value));
+    const responseOptions=[...available].map(([key,target])=>opt(key,M.answers[key]+(target?" · "+target.title:" · свободная ветка"),initial)).join("");
+    const placement=branching?(question?"":select("answer","Ветка предыдущего условия",responseOptions,true)):
       targets.length>1?select("before","Перед каким блоком вставить",opt("","Выберите продолжение","")+targets.map(s=>opt(s.id,s.title,"")).join(""),true):"";
     const caption=question?"Добавить условие":"Добавить следующий блок";
+    const transfer=question?null:handoffFields(a,p,source,preferredAnswer);
+    const ownDepartment=a.lens.role==="admin"?source.department:a.lens.department, newReceiver="@new";
+    const draftCondition=question?{...M.emptyStep(),department:ownDepartment,type:"decision",from:[sourceId]}:null;
+    const branchDestinations=draftCondition?M.handoffOptions(a.data,p,draftCondition,a.lens).filter(o=>o.canCreate||o.blocks.length):[];
+    const branchDeptOptions=opt(ownDepartment,"Свой отдел",ownDepartment)+branchDestinations.map(({department:d})=>opt(d.id,d.name,"")).join("");
+    const branchDepartment=(form,key)=>form.elements.namedItem(key+"-department")?.value||ownDepartment;
+    const branchDestination=(form,key)=>branchDestinations.find(o=>o.department.id===branchDepartment(form,key));
+    const back=question?[source,...M.previousSteps(p,source).reverse()].filter(s=>M.canEditLink(p,a.lens,{department:ownDepartment},s,a.data)):[];
+    const returnOptions=back.map(s=>opt(s.id,s.title+(s.department===ownDepartment?"":" · "+M.deptBy(a.data,s.department).short),"")).join("");
     const titleLabel=question?"Вопрос условия":"Название блока";
-    const extra=question&&p.status!=="agreed"?input("negative","Если нет — новое действие (необязательно)","",{wide:true})+'<div class="form-grid wide" data-negative-io hidden>'+input("negativeInput","Вход действия «Нет»","",{area:true})+input("negativeOutput","Выход действия «Нет»","",{area:true})+'</div>':"";
+    const titles=input("title",titleLabel,"",{req:true,wide:true});
+    const branches=question?'<p class="hint condition-keep-note" role="status" hidden></p>'+
+      '<div class="condition-branches">'+answers.map(([key,label])=>'<section class="condition-branch condition-'+key+'" aria-labelledby="condition-'+key+'-title">'+
+        '<h3 id="condition-'+key+'-title">Если '+label.toLowerCase()+'</h3>'+
+        '<label class="condition-keep" hidden><input type="checkbox" name="continueOn" value="'+key+'"'+(key==="yes"?" checked":"")+'><span>Оставить существующий блок</span></label>'+
+        '<p class="condition-existing" data-existing="'+key+'" hidden></p>'+
+        '<div data-branch-fields="'+key+'">'+(key==="no"&&back.length?
+          select("no-mode","Продолжение ветки",opt("next","Добавить следующий блок","next")+opt("rework","Вернуть на доработку","next"))+
+          '<div class="condition-return" hidden>'+select("rework-target","К какому блоку вернуться",opt("","Выберите предыдущий блок","")+returnOptions)+'</div>':"")+
+        '<div class="condition-new">'+(branchDestinations.length?select(key+"-department","Отдел следующего блока",branchDeptOptions,true)+
+          '<div data-branch-receiver hidden>'+select(key+"-receiver","Принимающий блок","",true)+'</div>':"")+
+        '<div data-branch-title>'+input(key+"-title","Название нового блока","",{wide:true})+'</div>'+
+        '<p class="hint condition-receiver-note" hidden></p>'+
+        '<div data-branch-details>'+details("Вход, выход и другие детали",input(key+"-extraInput","Вход этапа","",{area:true,wide:true})+
+          input(key+"-output","Выход этапа","",{area:true,wide:true})+
+          input(key+"-acceptance","Критерий приёмки","",{area:true,wide:true})+
+          input(key+"-timing","Срок передачи","",{wide:true}))+'</div></div></div></section>').join("")+'</div>'+
+      '<p class="hint condition-optional">'+(branchDestinations.length?
+        'Если продолжения пока нет, оставьте «Свой отдел» и пустое название блока.':'Если продолжения пока нет, оставьте название блока пустым.')+'</p>':"";
     const required=!question&&p.status==="agreed";
-    const requiredResult='<p class="hint wide">Вход по связи: '+h(source.output||source.title)+'. Уточните вход, если нужны другие данные.</p>'+input("extraInput","Вход этапа","",{area:true})+input("output","Выход этапа","",{area:true,req:required})+input("acceptance","Критерий приёмки","",{area:true,wide:true,req:required});
-    const body='<div class="context-note">После блока «'+h(source.title)+'» · '+h(M.deptBy(a.data,a.lens.department).name)+'</div>'+
-      section(question?"Условие с ответами «Да» и «Нет»":"Действие",input("title",titleLabel,"",{req:true,wide:true})+placement+
-        '<p class="wide hint" id="after-route" role="status"></p>'+extra+requiredResult);
-    const next=form=>branching?targets.find(s=>M.answerFor(s,sourceId)===form.elements.answer.value):
+    const resultFields='<p class="hint wide">Вход по связи: '+h(source.output||source.title)+'. Уточните вход, если нужны другие данные.</p>'+input("extraInput","Вход этапа","",{area:true})+input("output","Выход этапа","",{area:true,req:required})+input("acceptance","Критерий приёмки","",{area:true,wide:true,req:required});
+    const internal=section("Действие",titles+placement+'<p class="wide hint" id="after-route" role="status"></p>'+resultFields);
+    const scope=transfer?'<fieldset class="next-scope"><legend>Тип связи</legend><div class="next-scope-options">'+
+      [["internal","Внутри отдела"],["external","В другой отдел"]].map(([key,label])=>'<label><input type="radio" name="next-scope" value="'+key+'"'+(key==="internal"?" checked":"")+'><span>'+label+'</span></label>').join("")+'</div></fieldset>':"";
+    const fromBranch=question&&branching?" · Ветка «"+M.answers[initial]+"»":"";
+    const body='<div class="context-note">После блока «'+h(source.title)+'»'+fromBranch+' · '+h(M.deptBy(a.data,ownDepartment).name)+'</div>'+
+      (question?section("Условие",titles+placement)+branches+details("Детали самого условия",resultFields):
+        transfer?scope+'<fieldset data-next-panel="internal">'+internal+'</fieldset><fieldset data-next-panel="external" hidden disabled>'+transfer.html+'</fieldset>':internal);
+    const parentAnswer=form=>branching?(question?initial:form.elements.answer.value):"";
+    const next=form=>branching?available.get(parentAnswer(form)):
       targets.length>1?targets.find(s=>s.id===form.elements.before.value):targets[0];
+    const keptAnswer=form=>form.querySelector('input[name="continueOn"]:checked')?.value||"";
+    const isExternal=form=>transfer&&form.elements["next-scope"].value==="external";
     open(caption,body,async form=>{
+      if(isExternal(form))return transfer.save(form);
       const target=next(form), title=form.elements.title.value.trim();
       if(!title) throw Error("Введите "+(question?"вопрос условия.":"название блока."));
       if(!branching && targets.length>1 && !target) throw Error("Выберите продолжение маршрута.");
-      const block={...M.emptyStep(),department:a.lens.department,title};
-      if(question) block.type="decision";
+      const block=question?{...draftCondition,from:[],title}:{...M.emptyStep(),department:ownDepartment,title};
       Object.assign(block,get(form,["extraInput","output","acceptance"]));
-      const negative=form.elements.negative?.value.trim();
+      const targetAnswer=question&&target?keptAnswer(form):undefined;
+      const useRework=question&&targetAnswer!=="no"&&form.elements["no-mode"]?.value==="rework";
+      const reworkTo=useRework?form.elements["rework-target"].value:"";
+      if(useRework&&!back.some(s=>s.id===reworkTo))throw Error("Выберите предыдущий блок для доработки.");
+      const occupied=new Set(targetAnswer&&target?[target.id]:[]);
+      const newBranches=question?answers.filter(([key])=>key!==targetAnswer&&!(key==="no"&&useRework)).flatMap(([key,label])=>{
+        const destination=branchDestination(form,key);
+        if(destination){
+          const receiver=form.elements.namedItem(key+"-receiver").value;
+          if(!receiver)throw Error("Для ответа «"+label+"» выберите принимающий блок.");
+          if(receiver===newReceiver){
+            const title=form.elements.namedItem(key+"-title").value.trim();
+            if(!title)throw Error("Для ответа «"+label+"» укажите название нового блока.");
+            return [{answer:key,department:destination.department.id,step:{id:M.id(),title}}];
+          }
+          if(occupied.has(receiver))throw Error("Выберите разные принимающие блоки для ответов «Да» и «Нет».");
+          occupied.add(receiver);
+          return [{answer:key,department:destination.department.id,step:receiver}];
+        }
+        const fields=["title","extraInput","output","acceptance","timing"];
+        const named=get(form,fields.map(k=>key+"-"+k));
+        const values=Object.fromEntries(fields.map(k=>[k,named[key+"-"+k]]));
+        if(!values.title && fields.slice(1).some(k=>values[k])) throw Error("Укажите название нового блока для ответа «"+label+"».");
+        if(!values.title)return [];
+        if(p.status==="agreed"&&(!values.output||!values.acceptance)){
+          form.querySelector('[data-branch-fields="'+key+'"] details').open=true;
+          throw Error("Для ответа «"+label+"» укажите выход и критерий приёмки нового блока.");
+        }
+        return [{answer:key,step:{...M.emptyStep(),department:block.department,...values}}];
+      }):[];
       await a.change(rev,data=>{
         const process=data.processes.find(item=>item.id===pid);
-        M.insertFollowing(process,sourceId,block,{before:target?.id||"",answer:branching?form.elements.answer.value:""});
-        if(negative) M.insertFollowing(process,block.id,{...M.emptyStep(),title:negative,department:block.department,extraInput:form.elements.negativeInput.value.trim(),output:form.elements.negativeOutput.value.trim()},{answer:"no"});
+        M.insertFollowing(process,sourceId,block,{before:target?.id||"",answer:parentAnswer(form),targetAnswer});
+        for(const {answer,step,department} of newBranches){
+          if(department)M.addHandoff(data,process,a.lens,block.id,department,step,answer);
+          else M.insertFollowing(process,block.id,step,{answer});
+        }
+        if(reworkTo)M.setRework(process,block.id,reworkTo);
       },"/processes/"+pid+"/scheme/"+block.id);
     },question?"Добавить условие":"Добавить блок");
     const form=dialog.querySelector("form"), note=form.querySelector("#after-route");
-    form.elements.negative?.addEventListener("input",()=>{form.querySelector("[data-negative-io]").hidden=!form.elements.negative.value.trim();});
-    const previewRoute=()=>{
+    const previewRoute=event=>{
       const target=next(form);
-      note.textContent=target?(question?"Если да — ":"Следом останется блок ")+ "«"+target.title+"».":question?"Продолжение для каждого ответа можно добавить на схеме.":"";
-      note.hidden=!note.textContent;
+      if(!question){
+        note.textContent=target?"Следом останется блок «"+target.title+"».":"";
+        note.hidden=!note.textContent;
+        return;
+      }
+      const checks=[...form.querySelectorAll('input[name="continueOn"]')];
+      if(event?.target?.checked&&checks.includes(event.target)){
+        for(const check of checks)if(check!==event.target)check.checked=false;
+      }
+      const keep=target?keptAnswer(form):"";
+      const keepNote=form.querySelector(".condition-keep-note");
+      keepNote.hidden=!target;
+      const hint=!target?"":keep?"Снимите отметку, чтобы выбрать другое продолжение для ветки.":
+        "Ни одна ветка не ведёт к блоку «"+target.title+"». При сохранении прежняя стрелка исчезнет, сам блок останется на схеме.";
+      if(keepNote.textContent!==hint)keepNote.textContent=hint;
+      for(const [key] of answers){
+        const check=checks.find(el=>el.value===key);
+        check.disabled=!target;
+        check.closest("label").hidden=!target;
+        const current=form.querySelector('[data-existing="'+key+'"]');
+        current.hidden=keep!==key;
+        current.textContent=target?.title||"";
+        const fields=form.querySelector('[data-branch-fields="'+key+'"]');
+        fields.hidden=keep===key;
+        if(branchDestinations.length){
+          const destination=branchDestination(form,key),receiver=form.elements.namedItem(key+"-receiver");
+          const candidates=destination?.blocks.filter(s=>!keep||s.id!==target?.id).map(s=>[s.id,s.title])||[];
+          if(destination?.canCreate)candidates.unshift([newReceiver,"Создать новый блок"]);
+          const selected=candidates.some(([id])=>id===receiver.value)?receiver.value:candidates.length===1?candidates[0][0]:"";
+          const signature=JSON.stringify(candidates);
+          if(receiver.dataset.choices!==signature){
+            receiver.innerHTML=opt("",candidates.length?"Выберите блок":"Нет доступных блоков",selected)+candidates.map(([id,title])=>opt(id,title,selected)).join("");
+            receiver.dataset.choices=signature;
+          }
+          receiver.disabled=!candidates.length;
+          fields.querySelector("[data-branch-receiver]").hidden=!destination;
+          fields.querySelector("[data-branch-title]").hidden=Boolean(destination)&&selected!==newReceiver;
+          fields.querySelector("[data-branch-details]").hidden=Boolean(destination);
+          const hint=fields.querySelector(".condition-receiver-note");
+          hint.textContent=selected===newReceiver?"Исполнителя и результат укажет принимающий отдел.":
+            destination&&!candidates.length?"Выберите другой отдел, чтобы продолжить ветку.":"";
+          hint.hidden=!hint.textContent;
+        }
+      }
+      const rework=form.querySelector(".condition-return");
+      if(rework){
+        const enabled=form.elements["no-mode"].value==="rework";
+        rework.hidden=!enabled;
+        form.querySelector(".condition-no .condition-new").hidden=enabled;
+      }
     };
     form.addEventListener("change",previewRoute);previewRoute();
+    if(transfer){
+      const submit=form.querySelector('[type="submit"]');
+      const updateMode=()=>{
+        const showExternal=isExternal(form);
+        for(const panel of form.querySelectorAll("[data-next-panel]")){
+          panel.hidden=panel.disabled=showExternal!==(panel.dataset.nextPanel==="external");
+        }
+        submit.textContent=showExternal?"Создать переход":"Добавить блок";
+        submit.disabled=showExternal&&!transfer.ready(form);
+      };
+      transfer.bind(form,updateMode);form.addEventListener("change",updateMode);updateMode();
+    }
   }
-  function handoff(pid,sourceId) {
-    const a=app(), p=a.data.processes.find(item=>item.id===pid), source=M.stepBy(p,sourceId), rev=a.revision;
+  function handoffFields(a,p,source,preferred="") {
+    const rev=a.revision,sourceId=source.id,pid=p.id;
     const options=M.handoffOptions(a.data,p,source,a.lens);
-    if(!options.length) return;
+    const free=M.decision(source)?M.freeAnswers(p,source):[];
+    if(!options.length||M.decision(source)&&!free.length)return;
     const newBlock="@new", initial=options.length===1?options[0].department.id:"";
     const departmentChoices=opt("","Выберите отдел",initial)+options.map(({department:d})=>opt(d.id,d.name,initial)).join("");
-    const context='<div class="context-note handoff-source"><strong>'+h(M.deptBy(a.data,source.department).name)+' · '+h(source.title)+'</strong>'+
-      '<span>Что передаётся</span>'+h(source.output||"Выход блока пока не описан")+'</div>';
-    const free=M.decision(source)?M.freeAnswers(p,source):[];
-    if(M.decision(source)&&!free.length) {a.notify("Обе ветки условия уже ведут к блокам. Выберите нужный блок для дальнейшей передачи.");return;}
-    const formBody=context+section("Кому передать результат",
-      (free.length?select("answer","Ответ условия",free.map(k=>opt(k,M.answers[k],free[0])).join(""),true):"")+
+    const html=section("Кому передать результат",
+      '<p class="hint wide">Что передаётся: '+h(source.output||"Выход блока пока не описан")+'. Существующие связи сохранятся.</p>'+
+      (free.length?select("handoff-answer","Ответ условия",free.map(k=>opt(k,M.answers[k],free.includes(preferred)?preferred:free[0])).join(""),true):"")+
       select("receiver","Отдел-получатель",departmentChoices,true)+select("block","Принимающий блок","",true)+
       input("new-title","Название нового блока","",{wide:true,req:true})+
-      input("extraInput","Вход этапа","",{wide:true,area:true})+input("output","Выход этапа","",{wide:true,area:true,req:p.status==="agreed"})+input("acceptance","Критерий приёмки","",{wide:true,area:true,req:p.status==="agreed"})+'<p class="hint wide" id="foreign-block" hidden>Вход по связи появится автоматически. Остальные данные укажет руководитель принимающего отдела.</p>'+
+      input("handoff-input","Вход этапа","",{wide:true,area:true})+input("handoff-output","Выход этапа","",{wide:true,area:true,req:p.status==="agreed"})+input("handoff-acceptance","Критерий приёмки","",{wide:true,area:true,req:p.status==="agreed"})+'<p class="hint wide" id="foreign-block" hidden>Вход по связи появится автоматически. Остальные данные укажет руководитель принимающего отдела.</p>'+
       '<p class="hint wide" id="handoff-note" role="status"></p>');
-    open("Передать в другой отдел",formBody,async form=>{
-      const choice=options.find(item=>item.department.id===form.elements.receiver.value);
+    const save=async form=>{
+      const department=form.elements.receiver.value;
       const blockId=form.elements.block.value;
-      if(!choice || !(blockId===newBlock?choice.canCreate:choice.blocks.some(s=>s.id===blockId))) throw Error("Выберите принимающий блок.");
-      const target=blockId===newBlock?{...M.emptyStep(),title:form.elements["new-title"].value.trim(),department:choice.department.id}:null;
-      if(target && !target.title) throw Error("Введите название нового блока.");
-      if(target && target.department===a.lens.department) Object.assign(target,get(form,["extraInput","output","acceptance"]));
-      const receivingId=target?.id||blockId;
+      const target=blockId===newBlock?{id:M.id(),title:form.elements["new-title"].value,
+        extraInput:form.elements["handoff-input"].value.trim(),output:form.elements["handoff-output"].value.trim(),
+        acceptance:form.elements["handoff-acceptance"].value.trim()}:blockId;
+      const receivingId=typeof target==="string"?target:target.id;
       await a.change(rev,data=>{
         const process=data.processes.find(item=>item.id===pid);
-        if(target) process.steps.push(target);
-        M.connectBlocks(process,source.id,receivingId,form.elements.answer?.value||"");
+        M.addHandoff(data,process,a.lens,sourceId,department,target,form.elements["handoff-answer"]?.value||"");
       },"/processes/"+pid+"/scheme/"+receivingId);
-    },"Создать переход");
-    const form=dialog.querySelector("form"), receiver=form.elements.receiver, block=form.elements.block;
-    const note=form.querySelector("#handoff-note"), submit=form.querySelector('[type="submit"]');
-    function showFields() {
-      const creating=block.value===newBlock;
-      for(const name of ["new-title","extraInput","output","acceptance"]) {
-        const field=form.elements.namedItem(name);
-        const visible=creating&&(name==="new-title"||receiver.value===a.lens.department);
-        if(field) {field.disabled=!visible;field.closest("label").hidden=!visible;}
+    };
+    const bind=(form,update)=>{
+      const receiver=form.elements.receiver, block=form.elements.block,note=form.querySelector("#handoff-note");
+      function showFields() {
+        const creating=block.value===newBlock, writer=a.lens.role==="admin"||receiver.value===a.lens.department;
+        for(const name of ["new-title","handoff-input","handoff-output","handoff-acceptance"]) {
+          const field=form.elements.namedItem(name);
+          const visible=creating&&(name==="new-title"||writer);
+          field.disabled=!visible;field.closest("label").hidden=!visible;
+        }
+        form.querySelector("#foreign-block").hidden=!creating||writer;
+        update();
       }
-      form.querySelector("#foreign-block").hidden=!creating||receiver.value===a.lens.department;
-      submit.disabled=!block.value;
-    }
-    function showBlocks() {
-      const choice=options.find(item=>item.department.id===receiver.value);
-      const entries=(choice?.blocks||[]).map(s=>[s.id,s.title]);
-      if(choice?.canCreate) entries.push([newBlock,"Создать новый блок"]);
-      const selected=entries.length===1?entries[0][0]:"";
-      const placeholder=!choice?"Сначала выберите отдел":entries.length?"Выберите блок":"Нет доступных блоков";
-      block.innerHTML=opt("",placeholder,selected)+entries.map(([id,title])=>opt(id,title,selected)).join("");
-      block.disabled=!entries.length;
-      note.textContent=choice&&!entries.length?(p.status==="agreed"?
-        "В согласованном процессе выберите отдел с готовым принимающим блоком.":
-        "В этом отделе нет подходящего блока. Новый блок другого отдела может добавить владелец процесса."):"";
-      note.hidden=!note.textContent;
-      showFields();
-    }
-    receiver.addEventListener("change",showBlocks);
-    block.addEventListener("change",showFields);
-    showBlocks();
+      function showBlocks() {
+        const choice=options.find(item=>item.department.id===receiver.value);
+        const entries=(choice?.blocks||[]).map(s=>[s.id,s.title]);
+        if(choice?.canCreate) entries.push([newBlock,"Создать новый блок"]);
+        const selected=entries.length===1?entries[0][0]:"";
+        const placeholder=!choice?"Сначала выберите отдел":entries.length?"Выберите блок":"Нет доступных блоков";
+        block.innerHTML=opt("",placeholder,selected)+entries.map(([id,title])=>opt(id,title,selected)).join("");
+        block.disabled=!entries.length;
+        note.textContent=choice&&!entries.length?(p.status==="agreed"?
+          "В согласованном процессе выберите отдел с готовым принимающим блоком.":
+          "В этом отделе нет подходящего блока. Выберите другой отдел или попросите владельца процесса добавить блок."):"";
+        note.hidden=!note.textContent;
+        showFields();
+      }
+      receiver.addEventListener("change",showBlocks);
+      block.addEventListener("change",showFields);
+      showBlocks();
+    };
+    return {html,save,bind,ready:form=>Boolean(form.elements.block.value)};
+  }
+  function rework(pid,sourceId) {
+    const a=app(),p=a.data.processes.find(item=>item.id===pid),source=M.stepBy(p,sourceId),rev=a.revision;
+    if(!M.decision(source)||(!source.reworkTo&&!M.freeAnswers(p,source).includes("no")))return;
+    const previous=M.previousSteps(p,source).filter(s=>M.canEditLink(p,a.lens,source,s,a.data));
+    if(!previous.length)return;
+    open("Возврат на доработку",'<p class="context-note">Если «Нет» на вопрос «'+h(source.title)+'»</p>'+
+      section("Куда вернуть",select("rework-target","Предыдущий блок",opt("","Выберите предыдущий блок","")+
+      [...previous].reverse().map(s=>opt(s.id,s.title+" · "+M.deptBy(a.data,s.department).short,source.reworkTo)).join(""),true)),async form=>{
+      const to=form.elements["rework-target"].value;
+      if(!previous.some(s=>s.id===to))throw Error("Выберите предыдущий блок.");
+      await a.change(rev,data=>M.setRework(data.processes.find(item=>item.id===pid),sourceId,to),"/processes/"+pid+"/scheme/"+sourceId);
+    },"Сохранить возврат");
   }
   function removeEntry(type,deptId,pid,id,board=false) {
     if(!["step","role","process"].includes(type))return;
@@ -2376,7 +2703,7 @@ window.PlantWorkbook={
       const s=M.stepBy(p,id),used=M.nextSteps(p,s);
       if(used.length&&!board) {a.notify("Сначала измените источники входа у этапов: "+used.map(x=>x.title).join(", "));return;}
       label=s.title; route="/processes/"+pid+(board?"/scheme":"/details");
-      if(board)note="Вместе с блоком будут удалены его связи ("+(used.length+s.from.length)+").";
+      if(board)note="Вместе с блоком будут удалены его связи ("+(used.length+s.from.length+Number(Boolean(s.reworkTo))+p.steps.filter(t=>t.reworkTo===id).length)+").";
       if(M.employeeProcess(a.data,pid,id))note+=" Также будет удалён связанный процесс сотрудника со всеми его шагами.";
     } else if(type==="role") {label=d.roles.find(x=>x.id===id).name; route="/departments/"+d.id+"/roles";}
     else {label=p.title; note="Вместе с процессом будут удалены его блоки и связанные процессы сотрудников."; route="/processes";}
@@ -2391,11 +2718,17 @@ window.PlantWorkbook={
   function unlink(pid,source,target) {
     const a=app(),p=a.data.processes.find(p=>p.id===pid),rev=a.revision;
     const start=M.stepBy(p,source), end=M.stepBy(p,target);
-    open("Удалить связь?",'<p>Блок «'+h(end.title)+'» перестанет получать выход блока «'+h(start.title)+'». Оба блока сохранятся на схеме.</p>',async()=>{
-      await a.change(rev,data=>M.disconnectBlocks(data.processes.find(p=>p.id===pid),source,target),"/processes/"+pid+"/scheme/"+target);
-    },"Удалить связь");
+    const rework=start.reworkTo===target;
+    open(rework?"Убрать возврат?":"Удалить связь?",'<p>Блок «'+h(end.title)+'» перестанет получать выход блока «'+h(start.title)+'». Оба блока сохранятся на схеме.</p>',async()=>{
+      await a.change(rev,data=>{
+        const process=data.processes.find(p=>p.id===pid);
+        if(rework)M.setRework(process,source);
+        else M.disconnectBlocks(process,source,target);
+      },"/processes/"+pid+"/scheme/"+(rework?source:target));
+    },rework?"Убрать возврат":"Удалить связь");
   }
   function importProject(file,data,rev) {
+    if(!app().processUser){processAuthor(()=>importProject(file,data,rev));return;}
     open("Открыть копию проекта?",'<p>Файл <strong>'+h(file.name)+'</strong> заменит текущую локальную копию.</p><p>Отделов — '+data.departments.length+', процессов — '+data.processes.length+'. Текущую копию можно предварительно выгрузить в разделе «О проекте».</p>',async()=>{
       await app().change(rev,d=>{d.departments=data.departments;d.processes=data.processes;if(data.sharedPassportBlocks!==undefined)d.sharedPassportBlocks=data.sharedPassportBlocks;}, "/");
     },"Открыть копию");
@@ -2406,17 +2739,21 @@ window.PlantWorkbook={
     const options=deptOptions(manager?lens.department:preferred||"marketing",null)+opt("__new","Новый отдел…","");
     const body='<p class="hint">Выберите участника, от имени которого хотите проверить проект.</p>'+
       section("Режим прототипа",select("lens-role","Роль",opt("director","Директор",selectedRole)+opt("manager","Руководитель подразделения",selectedRole)+opt("admin","Администратор",selectedRole),true)+
-      '<div class="wide" id="lens-department">'+select("lens-dept","Подразделение",options,true)+'</div>')+
+      '<div class="wide" id="lens-department">'+select("lens-dept","Подразделение",options,true)+'</div>'+
+      '<div class="wide" id="lens-user">'+input("lens-user-name","Имя для истории процессов",a.processUser,{wide:true,max:120})+
+      '<small class="hint">Имя или рабочий логин, который будет виден в истории изменений.</small></div>')+
       '<p class="permission-note" id="lens-note"></p>';
     open("Сменить роль",body,async form=>{
       const fd=new FormData(form),r=fd.get("lens-role"),d=fd.get("lens-dept");
       const newDepartment=r==="manager"&&d==="__new";
+      if(r!=="director"&&fd.get("lens-user-name")?.trim())a.setProcessUser(fd.get("lens-user-name"),false);
       a.setLens({role:r,department:r==="manager"?(newDepartment?M.id():d):""},newDepartment?"/":route);
       if(newDepartment)setTimeout(()=>department(null),0);
       else if(r==="manager"&&afterSwitch) setTimeout(afterSwitch,0);
     },"Открыть в этой роли");
     const sel=dialog.querySelector('[name="lens-role"]');
-    const update=()=>{dialog.querySelector("#lens-department").hidden=sel.value!=="manager";dialog.querySelector("#lens-note").textContent=sel.value==="director"?"Директор просматривает все подразделения, процессы, должности и показатели.":sel.value==="admin"?"Администратор настраивает блоки, меняет ответы действующих отделов и управляет архивом.":"Руководитель ведёт свой отдел, его сотрудников и процессы. Может добавить блок в свой паспорт или сразу во все отделы.";};
+    const update=()=>{dialog.querySelector("#lens-department").hidden=sel.value!=="manager";dialog.querySelector("#lens-user").hidden=sel.value==="director";
+      dialog.querySelector("#lens-note").textContent=sel.value==="director"?"Директор просматривает все подразделения, процессы, должности и показатели.":sel.value==="admin"?"Администратор редактирует процессы действующих отделов, настраивает блоки паспортов и управляет архивом.":"Руководитель ведёт свой отдел, его сотрудников и процессы. Может добавить блок в свой паспорт или сразу во все отделы.";};
     sel.addEventListener("change",update);update();
   }
   dialog.addEventListener("input",()=>{if(submitAction)dirty=true;});
@@ -2434,7 +2771,7 @@ window.PlantWorkbook={
     saving=true;const save=dialog.querySelector('[type="submit"]');save.disabled=true;
     try{await submitAction(e.target);close(true);}catch(err){error(err.message);}finally{saving=false;save.disabled=false;}
   });
-  window.PlantForms={department,factoryGroup,role,passportBlock,passportAnswer,passportHint,passportHistory,archiveDepartment,process,step,precedingBlock,quickBlock,handoff,removeEntry,unlink,importProject,chooseRole};
+  window.PlantForms={department,factoryGroup,role,passportBlock,passportAnswer,passportHint,passportHistory,archiveDepartment,process,step,quickBlock,rework,removeEntry,unlink,importProject,chooseRole,processAuthor,processHistory};
 })();
 
 });</script>
@@ -2469,32 +2806,130 @@ window.PlantWorkbook={
     return positions;
   }
 
-  // Choose a clear orthogonal route. A long connection can bypass an intermediate card.
-  function wirePath(source, target, positions) {
-    const a = positions.get(source), b = positions.get(target);
-    const sx = a.x + width / 2, sy = a.y + height + 3;
-    const tx = b.x + width / 2, ty = b.y - 4;
-    const mid = Math.round((sy + ty) / 2);
-    const middle = [[sx, sy], [sx, mid], [tx, mid], [tx, ty]];
-    function crosses(points) {
-      for (const [id, box] of positions) {
-        if (id === source || id === target) continue;
-        for (let i = 1; i < points.length; i++) {
-          const [x1, y1] = points[i - 1], [x2, y2] = points[i];
-          if (Math.max(x1, x2) > box.x - 5 && Math.min(x1, x2) < box.x + width + 5 &&
-              Math.max(y1, y2) > box.y - 5 && Math.min(y1, y2) < box.y + height + 5) return true;
-        }
+  const lineTo=(point,first=false)=>(first?"M":"L")+point.join(" ");
+  function segments(points) {
+    return points.slice(1).flatMap(([x,y],i)=>{
+      const [a,b]=points[i], axis=y===b?0:1;
+      const from=axis?b:a, to=axis?y:x;
+      return from===to?[]:[{axis,lane:axis?x:y,lo:Math.min(from,to),hi:Math.max(from,to),from,to}];
+    });
+  }
+
+  // Reserve both axes, including the first and last turns of detours.
+  function routeWires(edges,positions,diamonds=new Set()) {
+    const wires=new Map(), groups=[new Map(),new Map()], ranks=[new Map(),new Map()];
+    if(!positions.size)return {wires,right:pad,bottom:pad};
+    const cards=[...positions],boxes=cards.map(([,box])=>box);
+    const left=Math.min(...boxes.map(box=>box.x)),right=Math.max(...boxes.map(box=>box.x+width));
+    const tracks=[new Map(),new Map()], clearance=6, depth=[13,21,29,37,45,53,7,61];
+    const room=[...new Set(boxes.flatMap(b=>[b.x-12,b.x+width+12]))].filter(x=>x>left&&x<right);
+    for(const edge of edges)for(const [i,id] of [edge.from,edge.to].entries()){
+      if(!groups[i].has(id))groups[i].set(id,[]);
+      groups[i].get(id).push(edge);
+    }
+    for(const [i,byCard] of groups.entries())for(const [id,connections] of byCard){
+      const opposite=e=>positions.get(i===0?e.to:e.from);
+      connections.sort((a,b)=>Number(Boolean(a.rework))-Number(Boolean(b.rework))||opposite(a).x-opposite(b).x||opposite(a).y-opposite(b).y);
+      for(const [index,edge] of connections.entries()){
+        const box=positions.get(id),offset=Math.round((index-(connections.length-1)/2)*Math.min(diamonds.has(id)?24:32,width/(connections.length+1)));
+        const slope=diamonds.has(id)?Math.round(2+Math.abs(offset)*60/108):0;
+        ranks[i].set(edge,[box.x+width/2+offset,i===0?box.y+height+3-slope:box.y-4+slope]);
       }
+    }
+    const intersectsCard=(s,id,other)=>cards.some(([key,b])=>{
+      if(key===id||key===other)return false;
+      const x0=s.axis?s.lane:s.lo,x1=s.axis?s.lane:s.hi;
+      const y0=s.axis?s.lo:s.lane,y1=s.axis?s.hi:s.lane;
+      return x1>b.x-5&&x0<b.x+width+5&&y1>b.y-5&&y0<b.y+height+5;
+    });
+    function occupied(s) {
+      const lanes=tracks[s.axis];
+      for(let x=s.lane-clearance+1;x<s.lane+clearance;x++)
+        if(lanes.get(x)?.some(t=>s.lo<t.hi&&t.lo<s.hi))return true;
       return false;
     }
-    const path = points => points.map(([x,y], i) => (i ? "L" : "M") + x + " " + y).join(" ");
-    if (ty - sy > 26 && !crosses(middle)) return path(middle);
-    const possibleSides = [Math.max(a.x,b.x) + width + 22, Math.min(a.x,b.x) - 22].filter(x => x >= 6);
-    possibleSides.sort((x,y) => Math.abs(x-sx)+Math.abs(x-tx)-Math.abs(y-sx)-Math.abs(y-tx));
-    possibleSides.push(Math.max(...Array.from(positions.values(), v=>v.x)) + width + 25);
-    const detour = x => [[sx,sy],[sx,sy+16],[x,sy+16],[x,ty-16],[tx,ty-16],[tx,ty]];
-    const side = possibleSides.find(x => !crosses(detour(x))) ?? possibleSides.at(-1);
-    return path(detour(side));
+    const verticalGap=e=>ranks[1].get(e)[1]-ranks[0].get(e)[1];
+    let furthest=right,bottom=Math.max(...boxes.map(box=>box.y+height));
+    for(const e of [...edges].sort((a,b)=>Number(Boolean(a.rework))-Number(Boolean(b.rework))||Math.abs(verticalGap(a))-Math.abs(verticalGap(b)))){
+      const a=positions.get(e.from),b=positions.get(e.to),start=ranks[0].get(e),end=ranks[1].get(e),[sx,sy]=start,[tx,ty]=end;
+      const exit=a.y+height, entry=b.y,mid=Math.round((entry+exit)/2);
+      let points,rail,best,bestScore=Infinity;
+      function tryRoute(candidate,x) {
+        const parts=segments(candidate);
+        const blocked=parts.filter((s,i)=>intersectsCard(s,i===0?e.from:"",i===parts.length-1?e.to:"")).length;
+        const score=blocked*100+parts.filter(occupied).length;
+        if(score<bestScore){bestScore=score;best={candidate,x};}
+        if(!score){points=candidate;rail=x;return true;}
+        return false;
+      }
+      if(!e.rework&&entry-exit>=16){
+        if(sx===tx)tryRoute([start,end]);
+        else for(const shift of [0,8,-8,16,-16,24,-24,32,-32]){
+          const y=mid+shift;
+          if(y>=exit+7&&y<=entry-7&&tryRoute([start,[sx,y],[tx,y],end]))break;
+        }
+      }
+      if(!points){
+        const departures=depth.map(n=>exit+n).filter(y=>!occupied(segments([start,[sx,y]])[0]));
+        const arrivals=depth.map(n=>entry-n).filter(y=>y>=8&&!occupied(segments([[tx,y],end])[0]));
+        const rails=[...room];
+        const outside=Math.min(edges.length+1,16);
+        for(let i=0;i<outside;i++){
+          if(left-22-i*12>=8)rails.push(left-22-i*12);
+          rails.push(right+22+i*12);
+        }
+        const cost=x=>Math.abs(x-sx)+Math.abs(x-tx)+(e.rework&&x<right?2*(right-left+24):0);
+        rails.sort((x,y)=>cost(x)-cost(y));
+        detours:for(const x of rails){
+          if(x===sx||x===tx)continue;
+          for(const y1 of departures)for(const y2 of arrivals){
+            if(y1===y2||(!e.rework&&sy<ty&&y1>y2&&Math.abs(sx-tx)<clearance))continue;
+            if(tryRoute([start,[sx,y1],[x,y1],[x,y2],[tx,y2],end],x))break detours;
+          }
+        }
+      }
+      if(!points){
+        // A dragged card can cover another card's port. Keep the connection visible in that layout.
+        points=best?.candidate??[start,[sx,exit+13],[right+22,exit+13],[right+22,Math.max(0,entry-13)],[tx,Math.max(0,entry-13)],end];
+        rail=best?.x;
+      }
+      const parts=segments(points);
+      for(const s of parts){
+        const lanes=tracks[s.axis];
+        if(!lanes.has(s.lane))lanes.set(s.lane,[]);
+        lanes.get(s.lane).push(s);
+      }
+      furthest=Math.max(furthest,...points.map(pt=>pt[0]));
+      bottom=Math.max(bottom,...points.map(pt=>pt[1]));
+      wires.set(e,{start,end,parts,d:points.map((pt,i)=>lineTo(pt,!i)).join(" "),rail,
+        label:e.rework&&rail!==undefined?[rail+(rail<sx?20:-20),points[1][1]]:[tx,ty-16]});
+    }
+    return {wires,right:furthest,bottom};
+  }
+
+  // At perpendicular crossings, break the lower stroke, not the clickable path.
+  function visibleWires(ordered,wires) {
+    const drawn=new Map(), upper=[[],[]];
+    for(let i=ordered.length-1;i>=0;i--){
+      const edge=ordered[i],wire=wires.get(edge);
+      let d=lineTo(wire.start,true);
+      for(const s of wire.parts){
+        const point=n=>s.axis?[s.lane,n]:[n,s.lane];
+        const direction=Math.sign(s.to-s.from);
+        const gaps=upper[1-s.axis].filter(t=>t.lane>s.lo+8&&t.lane<s.hi-8&&s.lane>t.lo&&s.lane<t.hi)
+          .map(t=>t.lane).sort((a,b)=>(a-b)*direction);
+        let pen=s.from;
+        for(const center of gaps){
+          const before=center-5*direction,after=center+5*direction;
+          if((before-pen)*direction>0)d+=" "+lineTo(point(before));
+          if((after-pen)*direction>0){d+=" "+lineTo(point(after),true);pen=after;}
+        }
+        d+=" "+lineTo(point(s.to));
+      }
+      drawn.set(edge,d);
+      for(const s of wire.parts)upper[s.axis].push(s);
+    }
+    return drawn;
   }
 
   function action(label, op, {ico="", style="secondary", id="", text=label, disabled=false}={}) {
@@ -2505,10 +2940,12 @@ window.PlantWorkbook={
   function mount(root, p, app, requested) {
     const who = app.lens;
     const live=s=>!M.archived(app.data,p.owner)&&!M.archived(app.data,s?.department);
-    const owner = who.role === "manager" && who.department === p.owner&&live();
-    const worker = s => who.role === "manager" && who.department === s?.department&&live(s);
-    const canMove=s=>Boolean(s&&live(s)&&(owner||worker(s)));
-    const editable=M.canEditGraph(p,who,app.data), firstMine=p.steps.find(worker);
+    const signed=Boolean(app.processUser);
+    const owner=signed&&M.canManageProcess(p,who,app.data);
+    const worker=s=>signed&&Boolean(s&&live(s)&&(who.role==="admin"||who.role==="manager"&&who.department===s.department));
+    const canMove=s=>signed&&M.canEditStage(p,s,who,app.data);
+    const editLabel=s=>owner&&!worker(s)?"Изменить маршрут блока":"Редактировать блок";
+    const editable=signed&&M.canEditGraph(p,who,app.data), firstMine=p.steps.find(worker);
     const key = JSON.stringify([p.id, who.role, who.department]);
     const fresh = !lastView || lastView.key !== key;
     const view = fresh ? {key, zoom:1, left:0, top:0, selected:"", edge:null, route:""} : lastView;
@@ -2518,6 +2955,8 @@ window.PlantWorkbook={
     const dept = s => departments.get(s.department);
     const rev = app.revision;
     const edges = p.steps.flatMap(t => t.from.map(id => ({from:id, to:t.id, cross:steps.get(id).department!==t.department})));
+    for(const s of p.steps)if(s.reworkTo)edges.push({from:s.id,to:s.reworkTo,cross:s.department!==steps.get(s.reworkTo).department,rework:true});
+    const diamonds=new Set(p.steps.filter(M.decision).map(s=>s.id));
     const positions = positionBlocks(p);
     const selectedByRoute = requested && steps.has(requested) && (fresh || view.route !== location.hash);
     if (selectedByRoute) {view.selected = requested; view.edge = null;}
@@ -2525,7 +2964,7 @@ window.PlantWorkbook={
     if (view.edge && !edges.some(e=>e.from===view.edge.from && e.to===view.edge.to)) view.edge=null;
     view.route = location.hash;
     let choosing = null, busy = false, drag = null, swallowClick = false;
-    let planeWidth, planeHeight;
+    let planeWidth, planeHeight, routes;
     const schemeRoute = "/processes/"+p.id+"/scheme";
 
     function card(s) {
@@ -2544,7 +2983,8 @@ window.PlantWorkbook={
         port("in","Вход")+'<button type="button" class="flow-face" data-flow="pick" data-id="'+id+'" aria-label="'+(decision?'Условие':'Блок')+' «'+name+'», '+h(d.name)+'">'+
         content+'</button>'+grip+port("out","Выход")+'</article>';
     }
-    const legend='<div class="flow-legend"><span><i class="line-sample internal"></i>Внутри отдела</span><span><i class="line-sample external"></i>Между отделами</span></div>';
+    const legend='<div class="flow-legend"><span><i class="line-sample internal"></i>Внутри отдела</span><span><i class="line-sample external"></i>Между отделами</span>'+
+      (edges.some(e=>e.rework)?'<span><i class="line-sample rework"></i>Возврат на доработку</span>':"")+'</div>';
     const tools = editable ? (!owner&&firstMine?action("Редактировать мой блок","edit-mine",{style:"primary",ico:"edit"}):"")+action("Добавить блок","add",{style:owner?"primary":"secondary",ico:"plus"})+
       action("Связать блоки","connect",{ico:"flow",disabled:p.steps.length<2}) : "";
     const toolbar='<div class="flow-heading"><div><h2>'+(editable?"Конструктор процесса":"Схема процесса")+'</h2><p>Блоков — '+p.steps.length+' · Связей — '+edges.length+'</p></div><div class="flow-buttons">'+tools+'</div></div>';
@@ -2555,26 +2995,54 @@ window.PlantWorkbook={
     }
     const zoomTools='<div class="flow-zoom"><button type="button" data-flow="smaller" aria-label="Уменьшить масштаб">−</button><output aria-label="Масштаб"></output>'+
       '<button type="button" data-flow="larger" aria-label="Увеличить масштаб">+</button><button type="button" data-flow="fit">Вся схема</button></div>';
-    const defs=["internal","external","selected"].map(type=>'<marker id="flow-tip-'+type+'" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path class="flow-tip '+type+'" d="M0 0 L8 4 L0 8 Z"/></marker>').join("");
-    root.innerHTML=toolbar+'<div class="flow-controls">'+legend+zoomTools+'</div>'+
+    const defs=["internal","external","rework","selected"].map(type=>'<marker id="flow-tip-'+type+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path class="flow-tip '+type+'" d="M0 0 L10 5 L0 10 Z"/></marker>').join("");
+    root.innerHTML=toolbar+'<div class="flow-controls">'+legend+'<div class="flow-view-tools">'+
+      '<button class="btn flow-filter" type="button" data-flow="focus-links" aria-pressed="false">Связи блока</button>'+zoomTools+'</div></div>'+
       '<div class="flow-prompt" role="status" hidden><span></span><label class="answer-choice" hidden>Ответ <select aria-label="Ответ условия"></select></label>'+action("Отменить соединение","cancel",{text:"Отмена",style:"secondary"})+'</div>'+
       '<section class="flow-handoffs" aria-label="Переход между отделами" hidden></section>'+
       '<div class="flow-workarea"><div class="flow-canvas"><div class="flow-viewport" tabindex="0" aria-label="Поле схемы процесса"><div class="flow-size"><div class="flow-plane">'+
       '<svg class="flow-wires" aria-label="Связи процесса"><defs>'+defs+'</defs><g class="flow-paths"></g><path class="flow-preview" hidden></path></svg>'+
       p.steps.map(card).join("")+'</div></div></div><div class="flow-quick" role="group" aria-label="Команды выбранного блока" hidden>'+
-      action("Следующий блок","linear",{ico:"plus"})+action("Условие","condition",{ico:"diamond"})+
-      '</div></div><aside class="flow-inspector" aria-label="Свойства выбранного элемента"></aside></div>';
+      '<div class="flow-quick-actions">'+action("Следующий блок","linear",{ico:"plus"})+action("Условие","condition",{ico:"diamond"})+
+      action("Редактировать блок","edit",{ico:"edit"})+'</div>'+
+      '<div class="flow-condition-path" id="flow-condition-path" role="group" aria-label="Ветка для нового условия" hidden><span>После ответа</span>'+
+      Object.entries(M.answers).map(([key,label])=>action("После ответа «"+label+"»","condition-path",{id:key,text:label})).join("")+
+      action("Отменить выбор ветки","condition-cancel",{ico:"close",text:""})+'</div>'+
+      '</div><output class="flow-wire-caption" hidden></output></div><aside class="flow-inspector" aria-label="Свойства выбранного элемента"></aside></div>';
     const viewport=root.querySelector(".flow-viewport"), sizer=root.querySelector(".flow-size"), plane=root.querySelector(".flow-plane");
     const properties=root.querySelector(".flow-inspector"), paths=root.querySelector(".flow-paths"), preview=root.querySelector(".flow-preview");
-    const prompt=root.querySelector(".flow-prompt"), handoffs=root.querySelector(".flow-handoffs");
+    const prompt=root.querySelector(".flow-prompt"), handoffs=root.querySelector(".flow-handoffs"),wireCaption=root.querySelector(".flow-wire-caption");
     const cards=new Map(Array.from(root.querySelectorAll("[data-block]"), el=>[el.dataset.block,el]));
     const quick=root.querySelector(".flow-quick"), answerChoice=prompt.querySelector(".answer-choice");
+    const edit=quick.querySelector('[data-flow="edit"]'), condition=quick.querySelector('[data-flow="condition"]');
+    const conditionPath=quick.querySelector(".flow-condition-path");
+    function showConditionPath(show) {
+      conditionPath.hidden=!show;
+      if(condition.hasAttribute("aria-expanded"))condition.setAttribute("aria-expanded",String(show));
+    }
+    function dismissConditionPath(focus=false) {
+      if(conditionPath.hidden)return;
+      showConditionPath(false);placeQuick();
+      if(focus&&!quick.hidden)condition.focus({preventScroll:true});
+    }
     function placeQuick() {
       const card=cards.get(view.selected), s=steps.get(view.selected);
       quick.hidden=!card||!live(s)||Boolean(view.edge||choosing||drag?.moved)||!(owner||worker(s));
-      if(quick.hidden) return;
+      if(quick.hidden) {showConditionPath(false);return;}
       const bounds=viewport.getBoundingClientRect(), rect=card.getBoundingClientRect();
-      if(rect.bottom<bounds.top || rect.top>bounds.top+viewport.clientHeight || rect.right<bounds.left || rect.left>bounds.left+viewport.clientWidth) {quick.hidden=true;return;}
+      if(rect.bottom<bounds.top || rect.top>bounds.top+viewport.clientHeight || rect.right<bounds.left || rect.left>bounds.left+viewport.clientWidth) {
+        quick.hidden=true;showConditionPath(false);return;
+      }
+      if(quick.dataset.block!==s.id){
+        showConditionPath(false);quick.dataset.block=s.id;
+        const label=editLabel(s);
+        edit.setAttribute("aria-label",label);edit.lastChild.textContent=label;
+        if(M.conditionTargets(p,s,app.data).length>1){
+          condition.setAttribute("aria-controls",conditionPath.id); condition.setAttribute("aria-expanded","false");
+        }else{
+          condition.removeAttribute("aria-controls");condition.removeAttribute("aria-expanded");
+        }
+      }
       const w=quick.offsetWidth, h=quick.offsetHeight, room=viewport.clientWidth, height=viewport.clientHeight;
       const left=rect.left-bounds.left,top=rect.top-bounds.top,midX=left+(rect.width-w)/2,midY=top+(rect.height-h)/2;
       const candidates=[[left+rect.width+8,midY],[left-w-8,midY],[midX,top+rect.height+8],[midX,top-h-8]];
@@ -2589,14 +3057,15 @@ window.PlantWorkbook={
         return true;
       };
       const [x,y]=candidates.find(fits)||candidates[2];
+      const topOfQuick=Math.max(3,Math.min(y,height-h-3));
       quick.style.left=Math.max(3,Math.min(x,room-w-3))+"px";
-      quick.style.top=Math.max(3,Math.min(y,height-h-3))+"px";
+      quick.style.top=topOfQuick+"px";
     }
 
     function sizePlane() {
-      const coords=Array.from(positions.values());
-      planeWidth=Math.max(...coords.map(pt=>pt.x+width))+pad;
-      planeHeight=Math.max(...coords.map(pt=>pt.y+height))+pad;
+      routes=routeWires(edges,positions,diamonds);
+      planeWidth=routes.right+pad;
+      planeHeight=routes.bottom+pad;
       plane.style.width=planeWidth+"px"; plane.style.height=planeHeight+"px";
       plane.style.setProperty("--card-w",width+"px"); plane.style.setProperty("--card-h",height+"px");
       plane.style.transform="scale("+view.zoom+")";
@@ -2607,17 +3076,31 @@ window.PlantWorkbook={
       const el=cards.get(id), pt=positions.get(id);
       el.style.left=pt.x+"px"; el.style.top=pt.y+"px";
     }
+    const edgeName=e=>"Связь «"+steps.get(e.from).title+"» → «"+steps.get(e.to).title+"»"+
+      (e.rework?" · Нет, на доработку":M.answers[M.answerFor(steps.get(e.to),e.from)]?" · "+M.answers[M.answerFor(steps.get(e.to),e.from)]:"");
+    function showWire(e){
+      wireCaption.hidden=!e;
+      if(e)wireCaption.textContent=edgeName(e);
+    }
     function drawWires() {
-      paths.innerHTML=edges.map(e=>{
+      showWire();
+      const relates=e=>e.from===view.selected||e.to===view.selected;
+      const current=edges.find(e=>view.edge?.from===e.from&&view.edge.to===e.to);
+      const shown=(view.focusLinks&&!choosing?edges.filter(e=>e===current||!current&&relates(e)):edges).slice();
+      shown.sort((a,b)=>Number(a===current)-Number(b===current)||Number(relates(a))-Number(relates(b)));
+      const visible=visibleWires(shown,routes.wires);
+      const focused=paths.contains(document.activeElement)?document.activeElement?.closest("g[data-flow=wire]"):null;
+      paths.innerHTML=shown.map(e=>{
         const selected=view.edge?.from===e.from && view.edge.to===e.to;
-        const type=selected?"selected":e.cross?"external":"internal";
-        const d=wirePath(e.from,e.to,positions);
-        const branch=M.answers[M.answerFor(steps.get(e.to),e.from)], pt=positions.get(e.to);
-        const label="Связь «"+steps.get(e.from).title+"» → «"+steps.get(e.to).title+"»"+(branch?" · "+branch:"");
-        const tag=branch?'<g class="wire-answer" transform="translate('+(pt.x+width/2)+' '+(pt.y-21)+')"><rect x="-17" y="-10" width="34" height="19" rx="5"/><text text-anchor="middle" y="4">'+h(branch)+'</text></g>':"";
-        return '<g data-flow="wire" data-from="'+h(e.from)+'" data-to="'+h(e.to)+'" role="button" tabindex="0" aria-label="'+h(label)+'"><title>'+h(label)+'</title>'+
-          '<path d="'+d+'" class="flow-hit"></path><path d="'+d+'" class="flow-line '+(e.cross?"external":"internal")+(selected?" selected":"")+'" marker-end="url(#flow-tip-'+type+')"></path>'+tag+'</g>';
+        const tone=e.rework?"rework":e.cross?"external":"internal", type=selected?"selected":tone;
+        const {d,start,label:[lx,ly]}=routes.wires.get(e), branch=e.rework?"Нет":M.answers[M.answerFor(steps.get(e.to),e.from)];
+        const tag=branch?'<g class="wire-answer" transform="translate('+lx+' '+ly+')"><rect x="-17" y="-10" width="34" height="19" rx="5"/><text text-anchor="middle" y="4">'+h(branch)+'</text></g>':"";
+        const classes=(current&&!selected?" is-muted":"")+(selected?" is-active":"");
+        return '<g data-flow="wire" data-from="'+h(e.from)+'" data-to="'+h(e.to)+'" role="button" tabindex="0" class="'+classes+'" aria-pressed="'+selected+'" aria-label="'+h(edgeName(e))+'"><title>'+h(edgeName(e))+'</title>'+
+          '<path d="'+d+'" class="flow-hit"></path><path d="'+visible.get(e)+'" class="flow-line '+tone+(selected?" selected":"")+'" marker-end="url(#flow-tip-'+type+')"></path>'+
+          '<circle class="flow-origin '+tone+'" cx="'+start[0]+'" cy="'+start[1]+'" r="2.7"></circle>'+tag+'</g>';
       }).join("");
+      if(focused)[...paths.children].find(el=>el.dataset.from===focused.dataset.from&&el.dataset.to===focused.dataset.to)?.focus({preventScroll:true});
     }
     function reveal(id) {
       const pos=positions.get(id); if(!pos)return;
@@ -2640,7 +3123,7 @@ window.PlantWorkbook={
       const other=steps.get(incoming?e.from:e.to);
       const transferred=incoming?'<span class="flow-input-value">'+h(M.linkResult(other,steps.get(e.to)))+'</span>':"";
       return '<button type="button" class="flow-edge-row" data-flow="wire" data-from="'+h(e.from)+'" data-to="'+h(e.to)+'">'+
-        '<i class="line-sample '+(e.cross?"external":"internal")+'"></i><span><strong>'+h(other.title)+'</strong><small>'+h(dept(other).name)+' · '+(e.cross?"Между отделами":"Внутри отдела")+'</small>'+transferred+'</span></button>';
+        '<i class="line-sample '+(e.rework?"rework":e.cross?"external":"internal")+'"></i><span><strong>'+h(other.title)+'</strong><small>'+h(dept(other).name)+' · '+(e.rework?"Возврат на доработку":e.cross?"Между отделами":"Внутри отдела")+'</small>'+transferred+'</span></button>';
     }
     function departmentLink(s) {
       const d=dept(s);
@@ -2652,45 +3135,48 @@ window.PlantWorkbook={
       const outgoing=edges.filter(e=>e.cross && e.from===s.id && (!view.edge || e.to===view.edge.to));
       const incoming=outgoing.length || view.edge?[]:edges.filter(e=>e.cross && e.to===s.id);
       const rows=outgoing.length?outgoing:incoming;
-      handoffs.hidden=(!editable||!live(s))&&!rows.length;
+      handoffs.hidden=!rows.length;
       if(handoffs.hidden) return;
-      const tool=editable&&live(s)?action("Передать в другой отдел","handoff",{id:s.id,ico:"branch"}):
-        who.role==="director"&&live(s)?PlantUI.btn("Выбрать руководителя","switch-role",{mode:"edit"},"handoff-role","user"):"";
+      const tool=who.role==="director"&&live(s)?PlantUI.btn("Выбрать руководителя","switch-role",{mode:"edit"},"handoff-role","user"):"";
       const routes=rows.map(e=>{
         const next=outgoing.length>0, other=steps.get(next?e.to:e.from);
         return '<li><div><small>'+(next?"Отдел-получатель":"Отдел-отправитель")+'</small>'+departmentLink(other)+'</div>'+
-          '<div><small>'+(next?"Следующий блок":"Предыдущий блок")+'</small>'+
+          '<div><small>'+(e.rework?"Возврат на доработку":next?"Следующий блок":"Предыдущий блок")+'</small>'+
           action("Открыть блок «"+other.title+"»","locate",{text:other.title,id:other.id,style:"handoff-block",ico:"flow"})+'</div></li>';
       }).join("");
       handoffs.innerHTML='<div class="handoff-head"><div><span>Выбранный блок</span><strong>'+h(s.title)+'</strong></div>'+tool+'</div>'+
-        (routes?'<ul class="handoff-routes">'+routes+'</ul>':"");
+        '<ul class="handoff-routes">'+routes+'</ul>';
     }
     function inspect() {
       showHandoffs(steps.get(view.edge?.from||view.selected));
       if(view.edge) {
         const source=steps.get(view.edge.from), target=steps.get(view.edge.to);
-        const cross=source.department!==target.department;
-        const endpoint=(s,label)=>'<div class="flow-endpoint"><small>'+label+'</small>'+action(s.title,"locate",{id:s.id,style:"flow-location"})+departmentLink(s)+'</div>';
-        properties.innerHTML='<div class="eyeline">'+icon("flow",16)+'Связь</div><h3>'+(cross?"Передача между отделами":"Передача внутри отдела")+'</h3>'+
-          endpoint(source,"Откуда")+endpoint(target,"Куда")+'<dl class="facts">'+field("Что передаётся",M.linkResult(source,target))+field("Критерий приёмки",source.acceptance)+field("Срок передачи",source.timing)+'</dl>'+
-          (M.canEditLink(p,who,source,target,app.data)?action("Удалить связь","unlink",{ico:"trash",style:"danger-quiet"}):"");
+        const cross=source.department!==target.department,rework=source.reworkTo===target.id;
+        const endpoint=s=>'<li class="flow-endpoint">'+action(s.title,"locate",{id:s.id,style:"flow-location"})+departmentLink(s)+'</li>';
+        properties.innerHTML='<div class="eyeline">'+icon("flow",16)+'Связь</div><h3>'+(rework?"Нет · Возврат на доработку":cross?"Передача между отделами":"Передача внутри отдела")+'</h3>'+
+          '<ol class="flow-endpoints" aria-label="Связанные блоки">'+endpoint(source)+'<li class="flow-endpoint-direction" aria-hidden="true">'+icon("down",15)+'</li>'+endpoint(target)+'</ol>'+
+          '<dl class="facts">'+field("Что передаётся",M.linkResult(source,target))+field("Критерий приёмки",source.acceptance)+field("Срок передачи",source.timing)+'</dl>'+
+          (editable&&M.canEditLink(p,who,source,target,app.data)?action(rework?"Убрать возврат":"Удалить связь","unlink",{ico:"trash",style:"danger-quiet"}):"");
         return;
       }
       const s=steps.get(view.selected);
       if(!s)return;
       const ins=edges.filter(e=>e.to===s.id), outs=edges.filter(e=>e.from===s.id);
-      const canRemove=M.canRemoveStep(app.data,p,s,who), child=M.employeeProcess(app.data,p.id,s.id);
-      const otherActions=(canMove(s)?action(owner&&!worker(s)?"Изменить маршрут блока":"Редактировать блок","edit",{id:s.id,ico:"edit"}):"")+
-        (worker(s)&&(!ins.length||ins.some(e=>live(steps.get(e.from))))?action("Вставить до","before",{id:s.id,ico:"plus"}):"")+
-        (canMove(s)?action("Вставить после","next",{id:s.id,ico:"plus"}):"");
+      const canRemove=editable&&M.canRemoveStep(app.data,p,s,who), child=M.employeeProcess(app.data,p.id,s.id);
+      const canRework=canMove(s)&&M.decision(s)&&M.previousSteps(p,s).some(t=>M.canEditLink(p,who,s,t,app.data));
       const outcomes=M.decision(s)?'<div class="decision-outcomes"><h4>Ветки условия</h4>'+Object.entries(M.answers).map(([key,label])=>{
+        if(key==="no"&&s.reworkTo){
+          const previous=steps.get(s.reworkTo);
+          return '<div><strong>Нет</strong>'+action("Вернуться на доработку: "+previous.title,"locate",{id:previous.id,text:"Доработка: "+previous.title,style:"flow-location"})+'</div>';
+        }
         const to=outs.map(e=>steps.get(e.to)).find(t=>M.answerFor(t,s.id)===key);
         const dest=to?action("Открыть "+label+" · "+to.title,"locate",{id:to.id,text:to.title,style:"flow-location"}):
           canMove(s)?action("Добавить блок для ответа «"+label+"»","branch-"+key,{id:s.id,text:"Добавить блок",style:"flow-location"}):"Блок пока не выбран";
-        return '<div><strong>'+label+'</strong> '+dest+'</div>';
+        return '<div><strong>'+label+'</strong> <span class="decision-actions">'+dest+
+          (key==="no"&&!to&&canRework?action("Вернуть на доработку","rework",{id:s.id,style:"flow-location"}):"")+'</span></div>';
       }).join("")+'</div>':"";
       properties.innerHTML='<div class="eyeline">'+icon(dept(s).icon,16)+departmentLink(s)+(s.sourceNumber?' · п. '+h(s.sourceNumber):"")+'</div><h3>'+h(s.title)+'</h3>'+
-        (otherActions?'<div class="flow-actions">'+otherActions+'</div>':"")+
+        (canMove(s)?action(editLabel(s),"edit",{id:s.id,style:"flow-location flow-inspector-edit",ico:"edit"}):"")+
         outcomes+(child?'<a class="text-link" href="#/processes/'+h(child.id)+'/scheme">Открыть процесс сотрудника</a>':"")+
         '<dl class="facts">'+field("Вход этапа",M.incoming(app.data,p,s).map(i=>i.from+" — "+i.value).join("\n"))+field("Выход этапа · ЦКП",s.output)+(s.position?field("Ответственная должность",s.position):"")+
         (s.employeeName?field("Сотрудник",s.employeeName):"")+(s.additionalPeople?.length?field("Также участвуют",s.additionalPeople.join(", ")):"")+
@@ -2707,10 +3193,12 @@ window.PlantWorkbook={
         const selected=!view.edge&&view.selected===id;
         el.classList.toggle("is-selected",selected);
         el.classList.toggle("is-source",choosing?.source===id);
+        el.classList.toggle("is-edge-endpoint",view.edge?.from===id||view.edge?.to===id);
         el.querySelector(".flow-face").setAttribute("aria-pressed",String(selected));
       }
       root.classList.toggle("is-connecting",!!choosing);
       root.querySelector('[data-flow="connect"]')?.setAttribute("aria-pressed",String(!!choosing));
+      root.querySelector('[data-flow="focus-links"]').setAttribute("aria-pressed",String(!!view.focusLinks));
       prompt.hidden=!choosing;
       if(choosing)prompt.querySelector("span").textContent=choosing.source?
         "Выход блока «"+steps.get(choosing.source).title+"». Выберите блок-получатель.":"Выберите блок, который передаёт результат.";
@@ -2740,7 +3228,7 @@ window.PlantWorkbook={
       else {drawWires();inspect();}
       highlight();
     }
-    function cancelLink() {choosing=null;preview.setAttribute("hidden","");highlight();}
+    function cancelLink() {choosing=null;preview.setAttribute("hidden","");highlight();drawWires();}
     async function commit(base, operation, route) {
       if(busy||!editable)return false;
       busy=true;
@@ -2770,6 +3258,7 @@ window.PlantWorkbook={
       const id=el.dataset.id, op=el.dataset.flow;
       if(op==="smaller"||op==="larger"){zoom(view.zoom+(op==="larger"?.15:-.15));return;}
       if(op==="fit"){zoom(Math.min((viewport.clientWidth-8)/planeWidth,(viewport.clientHeight-8)/planeHeight),true);return;}
+      if(op==="focus-links"){view.focusLinks=!view.focusLinks;highlight();drawWires();return;}
       if(op==="cancel"){cancelLink();return;}
       if(op==="locate"){pick(id,true,true);cards.get(id)?.querySelector(".flow-face").focus({preventScroll:true});return;}
       if(op==="wire") {
@@ -2782,19 +3271,43 @@ window.PlantWorkbook={
         else pick(id,false,true);
         return;
       }
-      if(op==="edit"&&canMove(steps.get(id))){PlantForms.step(p.id,id,{board:true});return;}
-      if(op==="before"&&worker(steps.get(id))){PlantForms.precedingBlock(p.id,id);return;}
-      if(op==="linear"||op==="condition"||op==="branch-yes"||op==="branch-no"||(op==="next"&&(owner||worker(steps.get(id))))) {
+      if(op==="edit"){
+        const s=steps.get(id||view.selected);
+        if(canMove(s)){dismissConditionPath();PlantForms.step(p.id,s.id,{board:true});}
+        return;
+      }
+      if(op==="condition-cancel"){dismissConditionPath(true);return;}
+      if(op==="condition"||op==="condition-path"){
+        const s=steps.get(view.selected);
+        if(!canMove(s))return;
+        if(!M.decision(s)){PlantForms.quickBlock(p.id,s.id,"decision");return;}
+        const available=M.conditionTargets(p,s,app.data);
+        if(!available.length){app.notify("У этого условия нет доступной ветки для добавления блока.");return;}
+        const answer=op==="condition-path"?id:available.length===1?available[0][0]:"";
+        if(answer){
+          if(available.some(([key])=>key===answer)){
+            dismissConditionPath(true);PlantForms.quickBlock(p.id,s.id,"decision",answer);
+          }
+        }else if(!conditionPath.hidden)dismissConditionPath(true);
+        else{
+          for(const el of conditionPath.querySelectorAll('[data-flow="condition-path"]')){
+            const target=available.find(([key])=>key===el.dataset.id)?.[1];
+            el.title=target?"Перед блоком «"+target.title+"»":"Свободная ветка";
+          }
+          showConditionPath(true);placeQuick();
+          conditionPath.querySelector("button").focus({preventScroll:true});
+        }
+        return;
+      }
+      if(op==="rework"&&canMove(steps.get(id))){PlantForms.rework(p.id,id);return;}
+      if(op==="linear"||op==="branch-yes"||op==="branch-no") {
         const sid=id||view.selected,s=steps.get(sid);
-        if(!s||!live(s))return;
-        const run=()=>PlantForms.quickBlock(p.id,sid,op==="condition"?"decision":"action",op.startsWith("branch-")?op.slice(7):"");
-        if(owner||worker(s)) run();
+        if(canMove(s)){dismissConditionPath();PlantForms.quickBlock(p.id,sid,"action",op.startsWith("branch-")?op.slice(7):"");}
         return;
       }
       if(!editable)return;
-      if(op==="handoff"){cancelLink();PlantForms.handoff(p.id,id);return;}
       if(op==="edit-mine"&&firstMine){const s=steps.get(view.selected);PlantForms.step(p.id,worker(s)?s.id:firstMine.id,{board:true});return;}
-      if(op==="add"||op==="next"){cancelLink();PlantForms.step(p.id,null,{board:true,source:op==="next"?id:""});}
+      if(op==="add"){cancelLink();PlantForms.step(p.id,null,{board:true});}
       if(op==="delete")PlantForms.removeEntry("step",null,p.id,id,true);
       if(op==="unlink"&&view.edge)PlantForms.unlink(p.id,view.edge.from,view.edge.to);
       if(op==="out")startLink(id);
@@ -2802,10 +3315,23 @@ window.PlantWorkbook={
     }
     root.addEventListener("click",e=>{
       if(swallowClick){swallowClick=false;return;}
+      if(!quick.contains(e.target))dismissConditionPath();
       const el=e.target.closest("[data-flow]");if(el)onAction(el);
     });
+    const trackWire=(target,related)=>{
+      const link=target?.closest?.("g[data-flow=wire]");
+      if(!link||link.contains(related))return;
+      showWire(edges.find(e=>e.from===link.dataset.from&&e.to===link.dataset.to));
+    };
+    paths.addEventListener("pointerover",e=>trackWire(e.target,e.relatedTarget));
+    paths.addEventListener("pointerout",e=>{if(!e.target.closest("g[data-flow=wire]")?.contains(e.relatedTarget))showWire();});
+    paths.addEventListener("focusin",e=>trackWire(e.target,e.relatedTarget));
+    paths.addEventListener("focusout",()=>showWire());
     root.addEventListener("keydown",e=>{
-      if(e.key==="Escape"){if(drag)endDrag(false);cancelLink();return;}
+      if(e.key==="Escape"){
+        if(!conditionPath.hidden){dismissConditionPath(true);return;}
+        if(drag)endDrag(false);cancelLink();return;
+      }
       const el=e.target.closest("[data-flow]");if(!el)return;
       if(el.tagName.toLowerCase()==="g"&&(e.key==="Enter"||e.key===" ")){e.preventDefault();onAction(el);}
       if(el.dataset.flow!=="move"||!canMove(steps.get(el.dataset.id)))return;
@@ -2874,7 +3400,7 @@ window.PlantWorkbook={
     if(fresh||selectedByRoute)reveal(view.selected);
     placeQuick();
   }
-  window.PlantBoard={mount};
+  window.PlantBoard={mount,routeWires};
 })();
 
 });</script>
@@ -2885,9 +3411,11 @@ window.PlantWorkbook={
   const {h,icon,tile,status,empty,plain,field,subhead,btn,nav,tabs,opt,quantity}=U;
   const main=document.getElementById("main"), drawer=document.getElementById("drawer"), toggle=document.getElementById("menu-toggle"),scrim=document.getElementById("scrim");
   const initialLens={role:"director",department:""};
-  let snapshot,loadError="",lens=initialLens,noticeTimer,leaveTimer,keyboardMenu=false;
+  let snapshot,loadError="",lens=initialLens,processUser="",noticeTimer,leaveTimer,keyboardMenu=false;
   try{snapshot=M.read();}catch(e){snapshot={revision:"unavailable",data:M.copy(PlantSeed)};loadError=e.message;}
   try{const saved=JSON.parse(sessionStorage.getItem("zmi.project.role"));if(saved?.role==="manager"&&typeof saved.department==="string") lens=saved;else if(saved?.role==="admin")lens={role:"admin",department:""};}catch{}
+  const processUserKey="zmi.project.process-user";
+  try{processUser=M.processUserName(sessionStorage.getItem(processUserKey));}catch{}
   const db=()=>snapshot.data,dep=id=>M.deptBy(db(),id);
   const mgr=()=>lens.role==="manager"&&!M.archived(db(),lens.department), own=id=>mgr()&&lens.department===id;
   const activeDepts=()=>M.departmentsIn(db()), archivedDepts=()=>M.departmentsIn(db(),true);
@@ -2915,17 +3443,24 @@ window.PlantWorkbook={
   async function change(rev,mutator,route) {
     if(rev!==snapshot.revision)throw Error("Открыта новая версия. Закройте форму и проверьте актуальные данные.");
     const data=M.copy(db());mutator(data);M.authorize(db(),data,lens);M.validate(data);M.recordPassportChanges(db(),data,lens);
+    M.recordProcessChanges(db(),data,lens,processUser);
     snapshot=loadError?{revision:M.id(),data}:await M.write(data,rev);
     if(route)go(route);
     notify(loadError?"Изменения действуют в этой вкладке. Копию можно выгрузить в разделе «О проекте».":"Изменения сохранены в этом браузере.");
+  }
+  function setProcessUser(value,redraw=true){
+    const name=M.processUserName(value);
+    if(!name)throw Error("Введите имя пользователя: от 1 до 120 знаков.");
+    processUser=name;try{sessionStorage.setItem(processUserKey,name);}catch{}
+    if(redraw)render();
   }
   function setLens(value,route="/") {
     lens=value;try{sessionStorage.setItem("zmi.project.role",JSON.stringify(lens));}catch{}
     filters.processes.department=filters.roles.department=mgr()&&dep(lens.department)?lens.department:"";
     go(route);
-    notify(mgr()?"Режим руководителя подразделения.":lens.role==="admin"?"Режим администратора: настройка блоков паспорта.":"Общий просмотр директора.");
+    notify(mgr()?"Режим руководителя подразделения.":lens.role==="admin"?"Режим администратора: процессы и настройки отделов.":"Общий просмотр директора.");
   }
-  window.PlantApp={get data(){return db();},get revision(){return snapshot.revision;},get lens(){return lens;},notify,change,setLens};
+  window.PlantApp={get data(){return db();},get revision(){return snapshot.revision;},get lens(){return lens;},get processUser(){return processUser;},notify,change,setLens,setProcessUser};
   function menu(open,{focus=false,keyboard=false}={}) {
     clearTimeout(leaveTimer);const was=toggle.getAttribute("aria-expanded")==="true";
     if(open===was)return;
@@ -2994,7 +3529,7 @@ window.PlantWorkbook={
       const text=href?link(s,href===url("departments")?catalogHref:href,"trail-link"):'<span class="trail-current"'+(i===crumbs.length-1?' aria-current="page"':'')+'>'+h(s)+'</span>';
       return '<li>'+text+'</li>';
     }).join("")+'</ol></nav>':"";
-    const local=back||trail||ownUnit?'<div class="location-bar">'+(back?'<a class="location-back" data-panel-back href="'+h(back.href)+'">'+icon("history",16)+'<span>Назад</span></a>':'')+trail+
+    const local=back||trail||ownUnit?'<div class="location-bar">'+(back?'<a class="location-back" data-panel-back href="'+h(back.href)+'">'+icon("back",16)+'<span>Назад</span></a>':'')+trail+
       (ownUnit?'<a class="unit-shortcut" href="'+departmentUrl(lens.department,view)+'">'+icon("building",15)+'Мой отдел</a>':'')+'</div>':"";
     return '<div class="panel-navigator"><nav class="section-rail" aria-label="Разделы панели управления">'+sections+'</nav>'+local+'</div>';
   }
@@ -3237,7 +3772,7 @@ window.PlantWorkbook={
       (edt?'<div class="bottom-tools">'+drop("Удалить должность",{type:"role",dept:d.id,id:r.id})+'</div>':"");
   }
   function stepDetail(p,s,i,selected) {
-    const d=dep(s.department),editable=!d.archivedAt&&!M.archived(db(),p.owner),owner=editable&&own(p.owner),worker=editable&&own(s.department),ins=M.incoming(db(),p,s),outs=M.recipients(db(),p,s);
+    const d=dep(s.department),editable=processUser&&M.canEditStage(p,s,lens,db()),ins=M.incoming(db(),p,s),outs=M.recipients(db(),p,s);
     const work=M.employeeProcess(db(),p.id,s.id);
     const incoming='<div class="io signal signal-input"><h4>'+U.signalTitle("input")+'</h4>'+ins.map(it=>'<div><small>'+h(it.from)+(it.step?' · '+link(it.title,url("processes",p.id,"steps",it.step)):'')+'</small><p>'+h(it.value)+'</p></div>').join("")+'</div>';
     const outgoing='<div class="io signal signal-output"><h4>'+U.signalTitle("output",M.decision(s)?"Выход · Результат проверки":"Выход")+'</h4>'+plain(s.output|| (M.decision(s)?s.title:""))+'<small>Получает</small>'+outs.map(r=>r.id?'<div>'+(r.condition?h(r.condition)+" · ":"")+link(r.name+" · "+r.title,url("processes",p.id,"steps",r.id))+'</div>':'<div>'+h(r.name)+'</div>').join("")+'</div>';
@@ -3247,35 +3782,40 @@ window.PlantWorkbook={
       field("Критерий приёмки",s.acceptance)+field("Срок передачи",s.timing)+'</dl><div class="inline-tools">'+link("Карточка отдела",url("departments",d.id))+
       (M.stepBy(p,s.returnTo)?link("Вернуться к этапу «"+M.stepBy(p,s.returnTo).title+"»",url("processes",p.id,"scheme",s.returnTo)):"")+
       (work?link("Процесс сотрудника"+(s.employeeName?" · "+s.employeeName:""),url("processes",work.id,"scheme")):"")+
-      (owner||worker?edit(owner&&!worker?"Изменить маршрут этапа":"Редактировать этап","edit-step",{pid:p.id,id:s.id}):"")+
-      (M.canRemoveStep(db(),p,s,lens)?drop("Удалить этап",{type:"step",pid:p.id,id:s.id}):"")+'</div></div></details>';
+      (editable?edit(lens.role==="manager"&&!own(s.department)?"Изменить маршрут этапа":"Редактировать этап","edit-step",{pid:p.id,id:s.id}):"")+
+      (processUser&&M.canRemoveStep(db(),p,s,lens)?drop("Удалить этап",{type:"step",pid:p.id,id:s.id}):"")+'</div></div></details>';
   }
   function process(p,section="",sid="") {
-    const owner=own(p.owner),d=dep(p.owner);
+    const owner=processUser&&M.canManageProcess(p,lens,db()),allowEdit=M.canEditGraph(p,lens,db()),d=dep(p.owner);
     const scheme=section!=="details"&&section!=="steps";
     const sections=[{key:"scheme",text:"Схема из блоков",route:"/processes/"+p.id+"/scheme",icon:"flow"},{key:"details",text:"Паспорт и этапы",route:"/processes/"+p.id+"/details",icon:"file"}];
     const origin=p.parent && db().processes.find(item=>item.id===p.parent.processId);
     const crumbs=[["Процессы",url("processes")]];
     if(origin)crumbs.push([origin.title,url("processes",origin.id,"scheme",p.parent.stepId)]);
     crumbs.push([p.title]);
+    const sign=allowEdit&&!processUser?'<div class="process-signature"><span>Укажите имя, чтобы сохранять правки в журнале процесса.</span>'+
+      btn("Указать имя пользователя","process-user",{pid:p.id},"secondary","user")+'</div>':"";
+    const journal='<div class="process-log-tools">'+(allowEdit&&processUser?'<span class="process-signed-by">Имя в журнале: <strong>'+h(processUser)+'</strong> '+
+      btn("Изменить имя","process-user",{pid:p.id},"flow-location")+'</span>':"")+
+      btn("История изменений","process-history",{pid:p.id},"secondary history-button","history")+'</div>';
     const top=bread(crumbs)+
       head(p.title,origin?"Процесс сотрудника · "+(p.employeeName||"Сотрудник не назначен"):p.kind==="development"?"Процесс развития":M.kinds[p.kind]+" процесс",owner&&!origin?edit("Редактировать процесс","edit-process",{pid:p.id}):"")+
-      '<div class="entity-meta">'+status(p.status)+sampleTag(p)+(d?'<span>'+icon("user",16)+'Владелец — '+link(d.name,url("departments",d.id))+(p.ownerRole?" · "+h(p.ownerRole):"")+(d.archivedAt?archiveTag():"")+'</span>':'')+(p.regulation?'<span class="source-tag">Регламент · '+h(p.regulation.date)+(p.regulation.revision?" · "+h(p.regulation.revision):"")+'</span>':"")+(origin?link("К исходному блоку",url("processes",origin.id,"scheme",p.parent.stepId)):"")+'</div>'+tabs(sections,scheme?"scheme":"details","subtabs");
-    if(scheme)return top+(origin&&!p.steps.length?'<section class="panel compact"><dl class="facts cols">'+field("Что получает сотрудник",p.entry)+field("Что должен передать",p.product)+'</dl></section>':"")+'<section id="process-board" aria-label="Схема процесса"></section>';
+      '<div class="entity-meta">'+status(p.status)+sampleTag(p)+(d?'<span>'+icon("user",16)+'Владелец — '+link(d.name,url("departments",d.id))+(p.ownerRole?" · "+h(p.ownerRole):"")+(d.archivedAt?archiveTag():"")+'</span>':'')+(p.regulation?'<span class="source-tag">Регламент · '+h(p.regulation.date)+(p.regulation.revision?" · "+h(p.regulation.revision):"")+'</span>':"")+(origin?link("К исходному блоку",url("processes",origin.id,"scheme",p.parent.stepId)):"")+'</div>'+tabs(sections,scheme?"scheme":"details","subtabs")+sign;
+    if(scheme)return top+(origin&&!p.steps.length?'<section class="panel compact"><dl class="facts cols">'+field("Что получает сотрудник",p.entry)+field("Что должен передать",p.product)+'</dl></section>':"")+'<section id="process-board" aria-label="Схема процесса"></section>'+journal;
     return top+
       U.productBox("процесса",p.product)+
       (p.sourceRef?'<p class="provenance">'+h(p.sourceRef)+'. Схема, исполнители и передачи предложены для проверки.</p>':'')+
       (p.regulation?'<details class="panel value-chain regulator"><summary><strong>Документ и согласование</strong>'+icon("down",17)+'</summary><dl class="facts cols">'+field("Источник",p.regulation.file)+field("Дата ввода в документе",p.regulation.date)+field("Указаны в регламенте",(p.regulation.people||[]).map(([name,role])=>name+" · "+role).join("\n"))+
         (p.regulation.note?field("Привязка к структуре",p.regulation.note):"")+'</dl>'+(p.regulation.related&&db().processes.some(x=>x.id===p.regulation.related)?link(p.regulation.revision==="Предыдущая редакция"?"Открыть редакцию от 25.11.2026":"Открыть редакцию от 02.11.2026",url("processes",p.regulation.related,"details")):"")+'<p class="muted">Портал описывает маршрут. Команды в 1С, MAX и Битрикс24 выполняются вне портала.</p></details>':"")+
-      '<section class="panel compact"><dl class="facts cols">'+field("Вход процесса",[p.supplier,p.entry].filter(Boolean).join(" — "))+field("Выход процесса",unique(p.steps.filter(s=>!M.nextSteps(p,s).length).map(s=>s.output).filter(Boolean)).join("\n")||p.product)+field("Конечный получатель",p.customer)+field("Показатель процесса",p.measure)+'</dl></section>'+
-      '<section>'+subhead("Этапы и передачи",M.canEditGraph(p,lens,db())?add("Добавить этап","new-step",{pid:p.id}):"")+
+      '<section class="panel compact"><dl class="facts cols">'+field("Вход процесса",[p.supplier,p.entry].filter(Boolean).join(" — "))+field("Выход процесса",unique(p.steps.filter(s=>!M.nextSteps(p,s).length&&!s.reworkTo).map(s=>s.output).filter(Boolean)).join("\n")||p.product)+field("Конечный получатель",p.customer)+field("Показатель процесса",p.measure)+'</dl></section>'+
+      '<section>'+subhead("Этапы и передачи",processUser&&allowEdit?add("Добавить этап","new-step",{pid:p.id}):"")+
       (p.steps.length?p.steps.map((s,i)=>stepDetail(p,s,i,sid?s.id===sid:i===0)).join(""):'<div class="empty-state">Маршрут пока пуст. Владелец процесса добавляет этапы и назначает исполнителей.</div>')+'</section>'+
-      (owner&&!origin&&p.steps.every(s=>M.canRemoveStep(db(),p,s,lens))?'<div class="bottom-tools">'+drop("Удалить процесс",{type:"process",pid:p.id})+'</div>':"");
+      (processUser&&own(p.owner)&&!origin&&p.steps.every(s=>M.canRemoveStep(db(),p,s,lens))?'<div class="bottom-tools">'+drop("Удалить процесс",{type:"process",pid:p.id})+'</div>':"")+journal;
   }
   function project() {
     return bread([["О проекте"]])+head("О проекте","Проект раздела корпоративного личного кабинета ЗМИ.")+
       '<section class="panel"><h2>Как пользоваться моделью</h2><p>Начните с карточки маркетинга. В ней собраны ЦКП, два направления работы, показатели и перечень должностей с доски. Для других подразделений используется та же форма.</p><p>Откройте любой этап сквозного процесса, чтобы увидеть, чей результат он принимает и кому передаёт свой. Связанный выход автоматически отображается на принимающей стороне.</p></section>'+
-      '<section class="panel"><h2>Кто ведёт описание</h2><dl class="facts">'+field("Руководитель подразделения","Ведёт свой отдел и должности, создаёт индивидуальные и общие блоки паспорта, заполняет ответы своего отдела. Может ввести ФИО сотрудника или выбрать его из справочника. В общих процессах связывает блоки и назначает исполнителей.")+field("Администратор","Настраивает блоки и меняет ответы действующих отделов. Только администратор может перевести отдел в архив или восстановить его. Окончательного удаления нет.")+field("Владелец процесса","Ведёт паспорт процесса и весь маршрут, назначает отделы на блоки.")+field("Директор","Просматривает сводку, карточки, связи и историю изменений по блокам. Журнал открывается внизу паспорта отдела.")+'</dl>'+btn("Сменить роль","switch-role",{},"secondary","users")+'</section>'+
+      '<section class="panel"><h2>Кто ведёт описание</h2><dl class="facts">'+field("Руководитель подразделения","Ведёт свой отдел и должности, создаёт индивидуальные и общие блоки паспорта, заполняет ответы своего отдела. Может ввести ФИО сотрудника или выбрать его из справочника. В общих процессах связывает блоки и назначает исполнителей.")+field("Администратор","Редактирует процессы действующих отделов, настраивает блоки паспортов и управляет архивом.")+field("Владелец процесса","Ведёт паспорт процесса и весь маршрут, назначает отделы на блоки.")+field("Директор","Просматривает сводку, карточки, связи и историю внизу паспортов отделов и страниц процессов.")+'</dl>'+btn("Сменить роль","switch-role",{},"secondary","users")+'</section>'+
       '<section class="panel"><h2>Материалы проекта</h2><p>В паспортах с пометкой «ЦСЦ.xlsx» можно раскрыть исходные строки отдела. Схемы по этим материалам остаются проектом до проверки руководителем. Учебные сотрудники обозначены номером и должностью. Колонка с оценкой потребителей в портал не перенесена.</p><p>Данные этой рабочей копии сохраняются в текущем браузере. Переключатель ролей моделирует права участников для обсуждения проекта.</p><div class="inline-tools">'+btn("Выгрузить копию","export",{},"secondary","download")+(mgr()?btn("Загрузить правки своего отдела","import",{},"secondary","upload"):"")+'</div></section>';
   }
   const notFound=()=>bread([["Страница не найдена"]])+head("Страница не найдена","Проверьте ссылку или вернитесь на главную.")+link("Открыть обзор","#/","btn secondary");
@@ -3288,7 +3828,7 @@ window.PlantWorkbook={
       active==="processes"&&id?(db().processes.some(p=>p.id===id)?process(M.processView(db(),db().processes.find(p=>p.id===id)),sub,item):notFound()):
       ["departments","processes","roles"].includes(active)?catalog(active):notFound();
     main.innerHTML=(loadError?'<p class="error">Локальная копия недоступна. Правки действуют до закрытия вкладки. Для сохранения выгрузите копию в разделе «О проекте».</p>':'')+body+
-      '<footer class="page-foot"><span>ЗМИ · Проект личного кабинета</span><a class="text-link" href="#/project">О проекте</a><span>'+h(mgr()?"Руководитель · "+roleName():lens.role==="admin"?"Администратор · Блоки паспортов":"Директор · Режим просмотра")+'</span></footer>';
+      '<footer class="page-foot"><span>ЗМИ · Проект личного кабинета</span><a class="text-link" href="#/project">О проекте</a><span>'+h(mgr()?"Руководитель · "+roleName():lens.role==="admin"?"Администратор":"Директор · Режим просмотра")+'</span></footer>';
     document.title=(main.querySelector("h1")?.textContent||"Панель управления")+" · ЗМИ";
     const board=main.querySelector("#process-board");
     if(board)PlantBoard.mount(board,M.processView(db(),db().processes.find(p=>p.id===id)),window.PlantApp,sub==="scheme"?item:"");
@@ -3308,21 +3848,24 @@ window.PlantWorkbook={
     }
     if(action==="export"){const blob=new Blob([JSON.stringify(db(),null,2)],{type:"application/json"}),a=document.createElement("a"),href=URL.createObjectURL(blob);a.href=href;a.download="ЗМИ — проект процессов.json";a.click();setTimeout(()=>URL.revokeObjectURL(href),2000);return;}
     if(action==="passport-history"&&dep(d)){F.passportHistory(d,id);return;}
+    if(action==="process-history"&&p){F.processHistory(pid);return;}
+    if(action==="process-user"&&M.canEditGraph(p,lens,db())){F.processAuthor();return;}
     if(lens.role==="admin"&&(action==="new-factory-group"||action==="edit-factory-group")){F.factoryGroup(id||"");return;}
     if(lens.role==="admin"&&action==="passport-hint"&&dep(d)){F.passportHint(d,id);return;}
     if((action==="archive-dept"||action==="restore-dept")&&lens.role==="admin"&&dep(d)){F.archiveDepartment(d,action==="archive-dept");return;}
     if(action==="passport-block"&&M.canAnswer(db(),lens,d)){F.passportBlock(d,id);return;}
     if(action==="passport-answer"&&M.canAnswer(db(),lens,d)){F.passportAnswer(d,id);return;}
+    if(action==="edit-process"&&processUser&&M.canManageProcess(p,lens,db())&&!p.parent){F.process(pid);return;}
+    if(action==="new-step"&&processUser&&M.canEditGraph(p,lens,db())){F.step(pid);return;}
+    if(action==="edit-step"&&processUser&&p&&M.canEditStage(p,M.stepBy(p,id),lens,db())){F.step(pid,id);return;}
+    if(action==="remove"&&type==="step"&&processUser&&p&&M.canRemoveStep(db(),p,M.stepBy(p,id),lens)){F.removeEntry(type,d,pid,id);return;}
     if(!mgr())return;
     if(action==="import"){document.getElementById("import-file").click();return;}
     if(action==="new-department"&&!dep(lens.department))F.department(null);
     if(action==="edit-department"&&own(d))F.department(d);
     if(["new-role","edit-role"].includes(action)&&own(d))F.role(d,id);
     if(action==="new-process"&&dep(lens.department))F.process(null);
-    if(action==="edit-process"&&own(p?.owner)&&!p.parent)F.process(pid);
-    if(action==="new-step"&&M.canEditGraph(p,lens,db()))F.step(pid);
-    if(action==="edit-step"&&p&&!M.archived(db(),p.owner)&&!M.archived(db(),M.stepBy(p,id)?.department)&&(own(p.owner)||own(M.stepBy(p,id)?.department)))F.step(pid,id);
-    if(action==="remove"&&(own(d)||own(p?.owner)||(type==="step"&&own(M.stepBy(p,id)?.department))))F.removeEntry(type,d,pid,id);
+    if(action==="remove"&&(type==="role"&&own(d)||type==="process"&&processUser&&own(p?.owner)))F.removeEntry(type,d,pid,id);
   }
   document.addEventListener("click",e=>{
     const back=e.target.closest("[data-panel-back]");
